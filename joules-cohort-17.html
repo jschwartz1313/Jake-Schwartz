@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jake Schwartz’s team contribution to the Joules Accelerator Cohort 17 grid-technology finalist book.">
+    <title>Joules Accelerator Cohort 17 | Jake Schwartz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #23364a;
+            --accent-color: #2f7fb3;
+            --text-color: #2b3137;
+            --muted-text: #5f6b76;
+            --light-bg: #f4f7f8;
+            --white: #ffffff;
+            --border-color: rgba(35, 54, 74, 0.12);
+            --shadow: rgba(20, 35, 50, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            background: #fbfcfc;
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 14px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: var(--accent-color);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        .page-intro {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 2rem 3.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .eyebrow {
+            margin-bottom: 0.75rem;
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .page-intro h1 {
+            max-width: 800px;
+            color: var(--primary-color);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 3rem;
+            line-height: 1.12;
+        }
+
+        .page-intro p {
+            max-width: 720px;
+            margin-top: 1.25rem;
+            color: var(--muted-text);
+            font-size: 1.15rem;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 2rem;
+        }
+
+        section h2 {
+            margin-bottom: 2.5rem;
+            color: var(--primary-color);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.25rem;
+        }
+
+        .work-sample {
+            display: grid;
+            grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+            gap: 3rem;
+            align-items: center;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .work-sample img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 612 / 1008;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+
+        .sample-meta,
+        .project-meta {
+            margin-bottom: 0.75rem;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .work-sample h3,
+        .project-card h3 {
+            color: var(--primary-color);
+            line-height: 1.25;
+        }
+
+        .work-sample h3 {
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+        }
+
+        .work-sample p {
+            margin-bottom: 1rem;
+            color: var(--muted-text);
+        }
+
+        .peak-case {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .peak-case .sample-meta {
+            margin-bottom: 0;
+        }
+
+        .peak-case h3, .peak-case p {
+            margin-bottom: 0;
+        }
+
+        .peak-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .peak-comparison > div {
+            padding: 0.85rem 1rem;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .peak-comparison dd {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .peak-case details {
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.85rem;
+        }
+
+        .peak-case summary {
+            min-height: 44px;
+            cursor: pointer;
+            font-weight: 650;
+        }
+
+        .peak-case summary:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .peak-case table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .peak-case th, .peak-case td {
+            padding: 0.55rem 0.35rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .peak-case .case-source {
+            font-size: 0.92rem;
+        }
+
+        .contribution-note {
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.65rem 1rem;
+            border: 1px solid var(--primary-color);
+            border-radius: 6px;
+            color: var(--primary-color);
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .button.primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .button:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .projects-section {
+            background: var(--light-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            min-width: 0;
+            padding: 1.75rem;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 8px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: var(--muted-text);
+        }
+
+        .project-card p + p {
+            margin-top: 0.75rem;
+        }
+
+        .site-footer {
+            padding: 2rem;
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: var(--white);
+        }
+
+        @media (max-width: 820px) {
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.65rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.35rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .page-intro {
+                padding: 3rem 1.5rem 2.5rem;
+            }
+
+            .page-intro h1 {
+                font-size: 2.35rem;
+            }
+
+            section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .work-sample {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+                padding: 1.25rem;
+            }
+
+            .work-sample img {
+                max-width: 340px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+            .work-sample h2 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.18; margin: 0 0 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav aria-label="Primary navigation">
+            <a href="index.html" class="logo">Jake Schwartz</a>
+            <ul class="nav-links">
+                <li><a href="index.html#work">Selected Work</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="page-intro">
+            <div class="eyebrow">Featured work · Joules Accelerator</div>
+            <h1>Researching emerging grid technology</h1>
+            <p>How do you make a diverse group of grid startups easy to review? The Cohort 17 team assembled a finalist book that puts 25 companies in one reference.</p>
+        </div>
+        <section aria-labelledby="publication-title">
+            <article class="work-sample">
+                <a href="Cohort-17-Top-25-Finalist-Book.pdf" aria-label="Open the Cohort 17 finalist book PDF">
+                    <img src="assets/cohort-17-finalist-book-cover.jpg" alt="Cover of the Joules Accelerator Cohort 17 finalist book" width="485" height="800">
+                </a>
+                <div>
+                    <div class="sample-meta">Team publication · July 2026 · 40 pages</div>
+                    <h2 id="publication-title">Cohort 17: Top Twenty Five Finalist Selection</h2>
+                    <p>The book profiles startups working on customer energy savings, grid assets, materials, grid management, and grid protection.</p>
+                    <p class="contribution-note"><strong>My contribution:</strong> As a research associate, I helped research and assemble the publication as part of the team supporting the Cohort 17 startup search. The research team is credited on page 39.</p>
+                    <div class="actions">
+                        <a class="button primary" href="Cohort-17-Top-25-Finalist-Book.pdf">Open the finalist book (PDF)</a>
+                        <a class="button" href="portfolio.html">Back to portfolio</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer"><p><a href="index.html">Jake Schwartz</a> · <a href="index.html#contact">Contact</a></p></footer>
+</body>
+</html>

@@ -642,6 +642,40 @@
                 transition-duration: 0.01ms !important;
             }
         }
+        /* Work-first homepage */
+        .hero {
+            min-height: 0;
+            padding: clamp(2.4rem, 5vw, 4.6rem) clamp(1.5rem, 5vw, 3.5rem);
+            background: radial-gradient(ellipse at 92% 0%, #275471 0%, transparent 55%), #192c3d;
+            max-width: none;
+            text-align: left;
+        }
+        .hero-content { width: min(100%, 1136px); max-width: none; animation: none; }
+        .hero-kicker { color: #c6e3f5; letter-spacing: .08em; text-shadow: none; }
+        .hero h1 { font: 700 clamp(2.55rem, 6vw, 4.5rem)/1.05 Georgia, serif; text-shadow: none; margin-bottom: .8rem; }
+        .hero-summary { max-width: 42rem; margin: 0 0 1.3rem; text-shadow: none; font-size: 1.08rem; }
+        .hero-actions { justify-content: flex-start; }
+        .cta-button { padding: .62rem 1.1rem; min-height: 44px; }
+        .selected-work { padding-top: clamp(2rem, 4vw, 3.2rem); padding-bottom: clamp(2.25rem, 5vw, 3.8rem); }
+        .selected-work h2 { text-align: left; margin-bottom: 1rem; font-size: clamp(1.85rem, 3.5vw, 2.45rem); }
+        .selected-work h2::after { margin: .55rem 0 0; }
+        .selected-work-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+        .featured-work { grid-template-columns: minmax(0, 1fr) minmax(90px, 28%); gap: clamp(.8rem, 2vw, 1.6rem); background: #edf5f8; }
+        .featured-work h3 { font-family: Georgia, serif; font-size: clamp(1.45rem, 2.6vw, 2.03rem); }
+        .featured-work img { max-height: 15rem; width: auto; max-width: 100%; margin: auto; object-fit: contain; }
+        .work-meta, .text-link { color: #225c80; }
+        .text-link:hover { text-decoration: underline; }
+        .work-highlights { gap: .85rem; }
+        .work-highlight { border-top: 1px solid var(--border-color); border-left: 3px solid #79a5bd; padding: 1.1rem; }
+        @media (max-width: 800px) {
+            .selected-work-grid { grid-template-columns: 1fr; }
+            .hero { padding: 2.3rem 1.5rem; }
+            .hero-actions .cta-button { width: auto; max-width: none; }
+        }
+        @media (max-width: 370px) {
+            .featured-work { grid-template-columns: minmax(0, 1fr); }
+            .featured-work img { max-height: 9rem; margin: 0; }
+        }
     </style>
 </head>
 <body>
@@ -662,53 +696,49 @@
 
     <main>
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="site-title">
         <div class="hero-content">
-            <div class="hero-kicker">Energy Systems | Geospatial Data | Applied Analytics</div>
-            <h1>Jake Schwartz</h1>
-            <h2>I build analytical tools that turn complex data into practical decisions.</h2>
-            <p class="hero-summary">My work connects energy, geography, markets, and software, from renewable-energy siting and regulatory screening to geospatial applications and startup research.</p>
+            <div class="hero-kicker">Energy markets · Geospatial analysis · Data quality</div>
+            <h1 id="site-title">Jake Schwartz</h1>
+            <p class="hero-summary">I’m an energy and data analyst. I’ve researched grid technology startups, built data checks for renewable energy siting, and developed geospatial tools for public-sector teams.</p>
             <div class="hero-actions">
-                <a href="#work" class="cta-button">View Selected Work</a>
-                <a href="Jake-Schwartz-Resume-Energy-Analyst.pdf" class="cta-button secondary" download>Download Resume</a>
+                <a href="#work" class="cta-button">See selected work</a>
+                <a href="Jake-Schwartz-Resume-Energy-Analyst.pdf" class="cta-button secondary" download>Download résumé</a>
             </div>
         </div>
     </section>
 
     <!-- Selected Work Section -->
-    <section id="work" class="selected-work">
-        <h2>Selected Work</h2>
-        <p class="section-intro">A few examples of how I combine research, data, and software to make technical information more useful.</p>
+    <section id="work" class="selected-work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected Work</h2>
         <div class="selected-work-grid">
             <article class="featured-work">
-                <a href="Cohort-17-Top-25-Finalist-Book.pdf" target="_blank" rel="noopener" aria-label="Open the Cohort 17 Top Twenty Five Finalist Selection PDF">
-                    <img src="assets/cohort-17-finalist-book-cover.jpg" alt="Cover of the Joules Accelerator Cohort Seventeen Top Twenty Five Finalist Selection book" width="485" height="800" loading="lazy">
-                </a>
                 <div>
-                    <div class="work-meta">Joules Accelerator | Research and Publication</div>
-                    <h3>Cohort 17: Top Twenty Five Finalist Selection</h3>
-                    <p>I helped research and assemble this 40-page publication profiling grid-technology startups. The work required comparing technical and commercial information, synthesizing findings, and shaping material for program stakeholders.</p>
-                    <p class="capability-line"><strong>Capabilities demonstrated:</strong> Market research, technical synthesis, startup benchmarking, collaborative publishing</p>
-                    <a class="text-link" href="portfolio.html#work-samples">View work sample</a>
+                    <div class="work-meta">Featured · Joules Accelerator · Team publication</div>
+                    <h3>Researching emerging grid technology</h3>
+                    <p>I helped research and assemble the Cohort 17 finalist book, which profiles 25 grid-technology startups across areas like customer energy savings and grid management.</p>
+                    <a class="text-link" href="joules-cohort-17.html">View the project</a>
                 </div>
+                <a href="joules-cohort-17.html" aria-label="View the Joules Accelerator finalist book project">
+                    <img src="assets/cohort-17-finalist-book-cover.jpg" alt="Cover of the Joules Accelerator Cohort 17 finalist book" width="485" height="800">
+                </a>
             </article>
-
             <div class="work-highlights">
                 <article class="work-highlight">
-                    <div class="work-meta">COSOLVE | Current Professional Work</div>
-                    <h3>Virginia Unmanned Systems Asset Map</h3>
-                    <p>Building a standalone Django and Leaflet application for searching, filtering, and understanding organizations, facilities, and capabilities across Virginia's unmanned-systems ecosystem.</p>
-                    <p class="capability-line"><strong>Capabilities developed:</strong> Django, Leaflet, geospatial interfaces, information architecture, research translation</p>
+                    <div class="work-meta">Professional work · Paces</div>
+                    <h3>Data quality for energy project screening</h3>
+                    <p>I used Excel and Google Sheets to review regulatory and geospatial datasets, and wrote Apps Script checks to flag inconsistent field names.</p>
+                    <a class="text-link" href="#paces">Read about my role</a>
                 </article>
-
                 <article class="work-highlight">
-                    <div class="work-meta">CGIT | Current Professional Work</div>
-                    <h3>Roadway Safety Analysis Interface</h3>
-                    <p>Developing reusable JavaScript components and data-table features for a Django and PostgreSQL application used to analyze Virginia crash and roadway-safety data.</p>
-                    <p class="capability-line"><strong>Capabilities developed:</strong> ES modules, reusable UI components, data tables, testing, GitLab workflows</p>
+                    <div class="work-meta">Learning note · Simulated example</div>
+                    <h3>Why dispatch timing matters in PJM</h3>
+                    <p>A short worked example shows why a false alert can use up a curtailment without reducing the five-peak average.</p>
+                    <a class="text-link" href="portfolio.html#pjm-peak-shaving">See the calculation</a>
                 </article>
             </div>
         </div>
+        <a class="text-link" href="portfolio.html">Browse the portfolio</a>
     </section>
 
     <!-- About Section -->
@@ -771,7 +801,7 @@
                 <p class="capability-line"><strong>Capabilities developed:</strong> Market research, startup benchmarking, technical synthesis, program design, validated AI-assisted research</p>
             </div>
 
-            <div class="experience-item">
+            <div class="experience-item" id="paces">
                 <div class="experience-header">
                     <div class="experience-title">
                         <h3>Data Operations Intern</h3>
@@ -779,7 +809,7 @@
                     </div>
                     <div class="experience-date">October 2025 - May 2026</div>
                 </div>
-                <p class="experience-contribution">I supported digital screening products by analyzing and standardizing regulatory and geospatial datasets, identifying quality gaps, and converting stakeholder reporting needs into repeatable QA and documentation workflows.</p>
+                <p class="experience-contribution">I used Excel and Google Sheets to review and standardize regulatory and geospatial datasets for client-facing energy siting tools. I wrote Google Apps Script checks to flag inconsistent field names in data dictionaries used for project screening.</p>
                 <p class="capability-line"><strong>Capabilities developed:</strong> Data validation, regulatory research, geospatial data operations, process design, stakeholder requirements</p>
             </div>
 
