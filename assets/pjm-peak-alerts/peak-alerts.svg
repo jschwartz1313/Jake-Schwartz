@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460" role="img" aria-labelledby="title description">
+<title id="title">PJM 2026 peak-alert backtest</title>
+<desc id="description">Two alert rules replayed across the held-out summer. Dashed lines mark official coincident peak dates. Symbols distinguish alerts that covered the peak hour, alerts that covered only the date, and alerts on non-peak dates.</desc>
+<style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #193147; }
+    .headline { font-size: 34px; font-weight: 750; }
+    .eyebrow { font-size: 11px; font-weight: 750; letter-spacing: 1.4px; fill: #48647b; }
+    .subtitle { font-size: 14px; fill: #48647b; }
+    .label { font-size: 15px; font-weight: 700; }
+    .detail { font-size: 12px; fill: #3e556a; }
+    .month { font-size: 13px; font-weight: 700; }
+    .annotation { font-size: 11px; font-weight: 700; fill: #48647b; }
+    .legend { font-size: 13px; font-weight: 600; }
+    .footnote { font-size: 12px; fill: #48647b; }
+</style>
+<rect width="1040" height="460" fill="#ffffff"/>
+<text x="32.0" y="37.0" class="eyebrow">PJM INTERCONNECTION  /  HELD-OUT SUMMER</text>
+<text x="32.0" y="76.0" class="headline">2026 peak-alert backtest</text>
+<text x="32.0" y="103.0" class="subtitle">EIA-930 same-day 12:00 ET replay (typical 11:00 ET release; historical release times unavailable)</text>
+<line x1="32.0" y1="123.0" x2="1004.0" y2="123.0" stroke="#d6e1e9"/>
+<text x="32.0" y="152.0" class="label">8 alerts allowed per rule</text>
+<text x="32.0" y="172.0" class="detail">5 official coincident peak dates</text>
+<rect x="32" y="186" width="972" height="78" rx="6" fill="#f4f8fb"/>
+<line x1="304.0" y1="225.0" x2="1004.0" y2="225.0" stroke="#bdccd8"/>
+<rect x="32" y="278" width="972" height="78" rx="6" fill="#f4f8fb"/>
+<line x1="304.0" y1="317.0" x2="1004.0" y2="317.0" stroke="#bdccd8"/>
+<text x="304.0" y="152.0" class="month">Jun</text>
+<line x1="304.0" y1="182.0" x2="304.0" y2="354.0" stroke="#dce7ee"/>
+<text x="477.6" y="152.0" class="month">Jul</text>
+<line x1="477.6" y1="182.0" x2="477.6" y2="354.0" stroke="#dce7ee"/>
+<text x="656.9" y="152.0" class="month">Aug</text>
+<line x1="656.9" y1="182.0" x2="656.9" y2="354.0" stroke="#dce7ee"/>
+<text x="836.2" y="152.0" class="month">Sep</text>
+<line x1="836.2" y1="182.0" x2="836.2" y2="354.0" stroke="#dce7ee"/>
+<g><title>2026-07-01 · HE18 ET</title>
+<line x1="477.6" y1="182.0" x2="477.6" y2="354.0" stroke="#60798e" stroke-opacity=".7" stroke-dasharray="3 3"/>
+<circle cx="477.6" cy="182" r="2.2" fill="#60798e"/>
+</g>
+<g><title>2026-07-02 · HE18 ET</title>
+<line x1="483.3" y1="182.0" x2="483.3" y2="354.0" stroke="#60798e" stroke-opacity=".7" stroke-dasharray="3 3"/>
+<circle cx="483.3" cy="182" r="2.2" fill="#60798e"/>
+</g>
+<g><title>2026-07-15 · HE18 ET</title>
+<line x1="558.5" y1="182.0" x2="558.5" y2="354.0" stroke="#60798e" stroke-opacity=".7" stroke-dasharray="3 3"/>
+<circle cx="558.5" cy="182" r="2.2" fill="#60798e"/>
+</g>
+<g><title>2026-07-16 · HE18 ET</title>
+<line x1="564.3" y1="182.0" x2="564.3" y2="354.0" stroke="#60798e" stroke-opacity=".7" stroke-dasharray="3 3"/>
+<circle cx="564.3" cy="182" r="2.2" fill="#60798e"/>
+</g>
+<g><title>2026-09-01 · HE18 ET</title>
+<line x1="836.2" y1="182.0" x2="836.2" y2="354.0" stroke="#60798e" stroke-opacity=".7" stroke-dasharray="3 3"/>
+<circle cx="836.2" cy="182" r="2.2" fill="#60798e"/>
+</g>
+<text x="841.2" y="173.0" class="annotation">Sep 1 · HE18</text>
+<text x="42.0" y="206.0" class="label">Fixed seasonal threshold</text>
+<text x="42.0" y="223.0" class="detail">8 of 8 alerts spent</text>
+<text x="42.0" y="240.0" class="detail">Dates   4 hit  ·  1 miss  ·  4 false</text>
+<text x="42.0" y="257.0" class="detail">Windows   4 hit  ·  1 miss  ·  4 false</text>
+<g><title>2026-06-30 · Non-peak alert · HE16–HE18 ET</title>
+<path d="M 468.2,221.4 l 7.2,7.2 M 475.4,221.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-01 · Peak hour covered · HE16–HE18 ET</title>
+<line x1="477.6" y1="225.0" x2="477.6" y2="213.0" stroke="#8ca4b6"/>
+<circle cx="477.6" cy="213.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-02 · Peak hour covered · HE16–HE18 ET</title>
+<circle cx="483.3" cy="225.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-03 · Non-peak alert · HE16–HE18 ET</title>
+<line x1="489.1" y1="225.0" x2="489.1" y2="213.0" stroke="#8ca4b6"/>
+<path d="M 485.5,209.4 l 7.2,7.2 M 492.7,209.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-14 · Non-peak alert · HE16–HE18 ET</title>
+<path d="M 549.2,221.4 l 7.2,7.2 M 556.4,221.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-15 · Peak hour covered · HE16–HE18 ET</title>
+<line x1="558.5" y1="225.0" x2="558.5" y2="213.0" stroke="#8ca4b6"/>
+<circle cx="558.5" cy="213.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-16 · Peak hour covered · HE16–HE18 ET</title>
+<circle cx="564.3" cy="225.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-17 · Non-peak alert · HE16–HE18 ET</title>
+<line x1="570.1" y1="225.0" x2="570.1" y2="213.0" stroke="#8ca4b6"/>
+<path d="M 566.5,209.4 l 7.2,7.2 M 573.7,209.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<text x="42.0" y="298.0" class="label">Month-specific thresholds</text>
+<text x="42.0" y="315.0" class="detail">8 of 8 alerts spent</text>
+<text x="42.0" y="332.0" class="detail">Dates   4 hit  ·  1 miss  ·  4 false</text>
+<text x="42.0" y="349.0" class="detail">Windows   4 hit  ·  1 miss  ·  4 false</text>
+<g><title>2026-06-11 · Non-peak alert · HE16–HE18 ET</title>
+<path d="M 358.3,313.4 l 7.2,7.2 M 365.5,313.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-06-30 · Non-peak alert · HE16–HE18 ET</title>
+<path d="M 468.2,313.4 l 7.2,7.2 M 475.4,313.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-01 · Peak hour covered · HE16–HE18 ET</title>
+<line x1="477.6" y1="317.0" x2="477.6" y2="305.0" stroke="#8ca4b6"/>
+<circle cx="477.6" cy="305.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-02 · Peak hour covered · HE16–HE18 ET</title>
+<circle cx="483.3" cy="317.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-03 · Non-peak alert · HE16–HE18 ET</title>
+<line x1="489.1" y1="317.0" x2="489.1" y2="305.0" stroke="#8ca4b6"/>
+<path d="M 485.5,301.4 l 7.2,7.2 M 492.7,301.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-14 · Non-peak alert · HE16–HE18 ET</title>
+<path d="M 549.2,313.4 l 7.2,7.2 M 556.4,313.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<g><title>2026-07-15 · Peak hour covered · HE16–HE18 ET</title>
+<line x1="558.5" y1="317.0" x2="558.5" y2="305.0" stroke="#8ca4b6"/>
+<circle cx="558.5" cy="305.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<g><title>2026-07-16 · Peak hour covered · HE16–HE18 ET</title>
+<circle cx="564.3" cy="317.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+</g>
+<line x1="37.0" y1="383.0" x2="37.0" y2="399.0" stroke="#60798e" stroke-dasharray="3 3"/>
+<text x="50.0" y="395.0" class="legend">Official 5CP date</text>
+<circle cx="260.0" cy="391.0" r="5.2" fill="#007e78" stroke="white" stroke-width="1.2"/>
+<text x="273.0" y="395.0" class="legend">Peak hour covered</text>
+<path d="M 490.0,386.0 L 495.0,391.0 490.0,396.0 485.0,391.0 Z" fill="white" stroke="#926022" stroke-width="2"/>
+<text x="503.0" y="395.0" class="legend">Peak date only</text>
+<path d="M 691.4,387.4 l 7.2,7.2 M 698.6,387.4 l -7.2,7.2" stroke="#a63e49" stroke-width="2.2" stroke-linecap="round"/>
+<text x="708.0" y="395.0" class="legend">Non-peak alert</text>
+<line x1="32.0" y1="414.0" x2="1004.0" y2="414.0" stroke="#d6e1e9"/>
+<text x="32.0" y="437.0" class="footnote">Peak labels: PJM Summer RTO Coincident Peaks (5CP). Times use Eastern hour-ending convention.</text>
+</svg>

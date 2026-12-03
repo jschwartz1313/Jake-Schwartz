@@ -666,6 +666,9 @@
         .work-meta, .text-link { color: #225c80; }
         .text-link:hover { text-decoration: underline; }
         .work-highlights { gap: .85rem; }
+        .energy-case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+        .energy-case-grid a { color: inherit; text-underline-offset: .16em; }
+        @media (max-width: 850px) { .energy-case-grid { grid-template-columns: 1fr; } }
         .work-highlight { border-top: 1px solid var(--border-color); border-left: 3px solid #79a5bd; padding: 1.1rem; }
         @media (max-width: 800px) {
             .selected-work-grid { grid-template-columns: 1fr; }
@@ -711,6 +714,23 @@
     <!-- Selected Projects Section -->
     <section id="work" class="selected-work" aria-labelledby="work-title">
         <h2 id="work-title">Selected Projects</h2>
+        <div class="work-highlights energy-case-grid">
+            <article class="work-highlight">
+                <div class="work-meta">Energy markets · Historical replay</div>
+                <h3><a href="pjm-peak-alerts.html">The September peak both alert rules missed</a></h3>
+                <p>Two rules each caught four of PJM’s five peak hours. Both ran out of alerts in July.</p>
+            </article>
+            <article class="work-highlight">
+                <div class="work-meta">Building energy · Benchmarking audit</div>
+                <h3><a href="nyc-energy-benchmarking.html">The parent-property check that changed 32 of 40 energy reviews</a></h3>
+                <p>Checking parent and child reporting scope replaced 32 of 40 picks from a simple energy-intensity ranking.</p>
+            </article>
+            <article class="work-highlight">
+                <div class="work-meta">Grid planning · Queue outcomes</div>
+                <h3><a href="pjm-interconnection-queue.html">Counting queue requests overstated timely battery capacity</a></h3>
+                <p>About 7% of battery requests showed operation within five years, but they accounted for just 1.5% of proposed battery MW.</p>
+            </article>
+        </div>
         <div class="selected-work-grid">
             <article class="featured-work">
                 <div>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 2026 PJM peak-alert backtest. Two forecast rules caught four of five official peak hours and spent all eight alerts in July.">
+  <title>PJM Peak Alert Backtest | Jake Schwartz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #23364a;
+      --muted: #4d6174;
+      --link: #225c80;
+      --line: #d4e0e7;
+      --tint: #edf5f8;
+      --surface: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbfcfc;
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 19ch; }
+    h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
+    p { max-width: 72ch; }
+    section + section, figure + section { margin-top: clamp(1.65rem, 4vw, 2.45rem); }
+    section > p + p { margin-top: .8rem; }
+    h2 + p { margin-top: .6rem; }
+
+    .skip {
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      background: var(--surface);
+      padding: .4rem .75rem;
+      z-index: 1;
+    }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .container { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+    .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .masthead nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: .85rem;
+    }
+    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
+    .masthead a { padding-block: .25rem; }
+    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+    .intro {
+      padding: clamp(1.15rem, 5vw, 3rem);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--tint);
+    }
+    .scope { color: var(--link); font-size: .9rem; font-weight: 700; margin-bottom: .7rem; }
+    .lead { margin-top: .9rem; font-size: clamp(1.05rem, 2vw, 1.23rem); }
+    figure { margin-block: clamp(1.35rem, 4vw, 2.2rem) 0; }
+    .chart-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--surface);
+    }
+    .chart-scroll img { display: block; width: 100%; min-width: 47rem; height: auto; }
+    figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+    .chart-hint { display: none; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 51rem) { .chart-hint { display: block; } }
+
+    .scores {
+      width: 100%;
+      max-width: 45rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: left;
+      margin: .65rem 0 1rem;
+    }
+    .scores caption { text-align: left; color: var(--muted); margin-bottom: .35rem; }
+    .scores thead { background: var(--tint); }
+    .scores th, .scores td { border-bottom: 1px solid var(--line); padding: .55rem .45rem; vertical-align: top; }
+    .scores th:first-child { width: 44%; }
+    .scores td { font-variant-numeric: tabular-nums; }
+    .method { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.65rem, 4vw, 2.45rem); }
+    .method > section { min-width: 0; margin-top: 0; }
+    @media (min-width: 48rem) { .method { grid-template-columns: 1fr 1fr; } }
+    .sources { margin-top: clamp(1.65rem, 4vw, 2.45rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .sources ul { padding-left: 1.25rem; margin-block: .6rem 0; }
+    .sources li + li { margin-top: .3rem; }
+    .secondary { margin-top: 1.15rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#case-study">Skip to case study</a>
+  <header class="masthead">
+    <nav class="container" aria-label="Portfolio navigation">
+      <a class="brand" href="index.html">Jake Schwartz</a>
+      <a href="index.html#work">Back to Selected Projects</a>
+    </nav>
+  </header>
+  <main class="container" id="case-study" tabindex="-1">
+    <article aria-labelledby="project-title">
+      <header class="intro">
+        <p class="scope">Portfolio case study · PJM-wide peak-alert backtest · Summer 2026</p>
+        <h1 id="project-title">The September peak both alert rules missed</h1>
+        <p class="lead">A fixed threshold and a set of monthly thresholds each caught four of PJM’s five official peak hours. Both used all eight alerts in July, leaving no alert for September 1 even though the forecast crossed both thresholds.</p>
+      </header>
+
+      <figure aria-labelledby="chart-caption">
+        <p class="chart-hint" id="chart-hint">Scroll the chart horizontally to see the full season.</p>
+        <div class="chart-scroll" role="region" aria-label="Season alert timeline" tabindex="0">
+          <img src="assets/pjm-peak-alerts/peak-alerts.svg" width="1040" height="460" alt="Timelines for two alert rules across summer 2026. Each covers four official peak hours. Both stop issuing alerts in July and miss the September 1 peak.">
+        </div>
+        <figcaption id="chart-caption">Dashed lines show PJM’s official peak dates. The markers show which alerts covered the peak hour and which went out on non-peak days. <a href="assets/pjm-peak-alerts/peak-alerts.svg">Open the full-size chart</a>.</figcaption>
+      </figure>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">What the alert budget changed</h2>
+        <p>The monthly rule used its last alert on July 16. The fixed rule used its last on July 17. On September 1, the forecast reached <strong>153,100 MW</strong> and cleared both rules’ thresholds. Both had already run out, so neither called the official 5–6 p.m. Eastern peak.</p>
+        <table class="scores">
+          <caption>Held-out season scores for each rule</caption>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Fixed threshold</th><th scope="col">Monthly thresholds</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Alerts spent</th><td>8 of 8</td><td>8 of 8</td></tr>
+            <tr><th scope="row">Peak dates caught</th><td>4 of 5</td><td>4 of 5</td></tr>
+            <tr><th scope="row">Peak hours covered</th><td>4 of 5</td><td>4 of 5</td></tr>
+            <tr><th scope="row">Dates and hours missed</th><td>1 date, 1 hour</td><td>1 date, 1 hour</td></tr>
+            <tr><th scope="row">False alerts</th><td>4</td><td>4</td></tr>
+          </tbody>
+        </table>
+        <p>Monthly thresholds changed which days received alerts without improving coverage. The next policy to test is how many alerts to spend early in the season. Saving one for later could also cost an earlier hit, so that trade-off needs more holdout summers.</p>
+      </section>
+
+      <div class="method">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">Method</h2>
+          <p>I fit the two rules on summers 2022–2025, then replayed June 1 through September 30, 2026 in chronological order. Each weekday at noon ET, a rule could spend one of its eight alerts if the EIA-930 forecast for the rest of the day crossed its threshold. Each alert covered up to three hours around the forecast peak.</p>
+          <p>I scored the alert date and its window separately against PJM’s five published system-wide coincident peak hours. All alerts on peak dates covered the official hour, so all four false alerts for each rule fell on non-peak dates.</p>
+        </section>
+
+        <section aria-labelledby="limitations-title">
+          <h2 id="limitations-title">Limitations</h2>
+          <p>EIA typically publishes the forecast by 11 a.m. Eastern on the operating day. The archive lacks first-publication timestamps, so the backtest assumes the forecast was available by noon for the same-day decision.</p>
+          <p>The holdout covers one summer and evaluates alert timing. Prior-day dispatch, customer response, and savings are outside its scope.</p>
+        </section>
+      </div>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Data and code</h2>
+        <ul>
+          <li><a href="https://www.eia.gov/opendata/browser/electricity/rto/region-data">EIA-930 hourly region data</a> and <a href="https://www.eia.gov/electricity/930-content/about.html">release timing and time conventions</a></li>
+          <li><a href="https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/summer-2026-peaks-and-5cps.pdf">PJM’s official 2026 coincident peak hours</a></li>
+          <li><a href="assets/pjm-peak-alerts/pjm-peak-alerts-reproduction.zip" download>Download the reproducibility bundle</a> with Python source, input data, the alert log, and a README</li>
+        </ul>
+        <p class="secondary"><a href="portfolio.html#pjm-peak-shaving">Related worked example on dispatch timing</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

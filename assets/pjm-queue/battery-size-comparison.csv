@@ -1,0 +1,5 @@
+size_band,technology,entry_year,eligible_requests,within_five_requests,after_five_requests,non_operational_requests,ambiguous_requests,request_confirmed_share,request_possible_upper_share,requests_with_valid_proposed_mw,requests_missing_or_invalid_proposed_mw,within_five_requests_missing_or_invalid_proposed_mw,eligible_proposed_mw,within_five_proposed_mw,after_five_proposed_mw,non_operational_proposed_mw,ambiguous_proposed_mw,proposed_mw_confirmed_share,proposed_mw_possible_upper_share
+Below 50 MW,Battery,All eligible years,321,32,5,280,4,0.09968847,0.11214953,321,0,0,4521.553,311.58,61.0,4110.973,38.0,0.06890995,0.07731414
+50 MW or larger,Battery,All eligible years,141,0,0,141,0,0.0,0.0,141,0,0,16269.27,0.0,0.0,16269.27,0.0,0.0,0.0
+Below 50 MW,Battery,2018–2020,161,7,2,152,0,0.04347826,0.04347826,161,0,0,3062.52,48.78,40.0,2973.74,0.0,0.01592806,0.01592806
+50 MW or larger,Battery,2018–2020,139,0,0,139,0,0.0,0.0,139,0,0,16155.27,0.0,0.0,16155.27,0.0,0.0,0.0

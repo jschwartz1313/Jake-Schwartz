@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="608"
+    viewBox="0 0 1152 608" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">From PJM queue entry to operation within five years</title>
+  <desc id="chart-description">Solar, requests: 7.44% confirmed, up to 7.56% including ambiguous outcomes. Solar, proposed mw: 3.85% confirmed, up to 4.25% including ambiguous outcomes. Wind, requests: 8.47% confirmed. Wind, proposed mw: 4.07% confirmed. Battery, requests: 6.93% confirmed, up to 7.79% including ambiguous outcomes. Battery, proposed mw: 1.50% confirmed, up to 1.68% including ambiguous outcomes.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #172D3B; }
+    .headline { font-size: 33px; font-weight: 700; letter-spacing: -0.55px; }
+    .subtitle { font-size: 17px; fill: #465B69; }
+    .technology { font-size: 20px; font-weight: 650; }
+    .label, .tick, .note { font-size: 15px; fill: #465B69; }
+    .rate { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; text-anchor: end; }
+    .upper { font-size: 16px; fill: #465B69; font-variant-numeric: tabular-nums; text-anchor: end; }
+    .no-data { font-size: 14px; fill: #465B69; text-anchor: end; }
+    .grid { stroke: #CAD4D9; }
+    .range { stroke: #737F85; stroke-width: 2; }
+  </style>
+  <rect width="1152" height="608" rx="20" fill="#F5F8F9"/>
+  <text x="46" y="58" class="headline">From PJM queue entry to operation within five years</text>
+  <text x="46" y="94" class="subtitle">Standalone solar, wind and battery requests with a complete five-year observation window</text>
+  <text x="991" y="149" text-anchor="end" class="tick">Confirmed</text>
+  <text x="1106" y="149" text-anchor="end" class="tick">Possible upper</text>
+  <line x1="235.0" x2="235.0" y1="160" y2="481" class="grid"/><text x="235.0" y="149" text-anchor="middle" class="tick">0%</text><line x1="358.0" x2="358.0" y1="160" y2="481" class="grid"/><text x="358.0" y="149" text-anchor="middle" class="tick">2%</text><line x1="481.0" x2="481.0" y1="160" y2="481" class="grid"/><text x="481.0" y="149" text-anchor="middle" class="tick">4%</text><line x1="604.0" x2="604.0" y1="160" y2="481" class="grid"/><text x="604.0" y="149" text-anchor="middle" class="tick">6%</text><line x1="727.0" x2="727.0" y1="160" y2="481" class="grid"/><text x="727.0" y="149" text-anchor="middle" class="tick">8%</text><line x1="850.0" x2="850.0" y1="160" y2="481" class="grid"/><text x="850.0" y="149" text-anchor="middle" class="tick">10%</text>
+  <text x="46" y="189" class="technology">Solar</text><text x="62" y="221" class="label">Requests</text><rect x="235" y="207" width="457.828" height="18" rx="3" fill="#176B63"/><line x1="692.828" x2="699.908" y1="216" y2="216" class="range"/><line x1="699.908" x2="699.908" y1="211" y2="221" class="range"/><text x="1106" y="221" class="upper">7.56%</text><text x="991" y="221" class="rate">7.44%</text><text x="62" y="252" class="label">Proposed MW</text><rect x="235" y="238" width="236.584" height="18" rx="3" fill="#4957A6"/><line x1="471.584" x2="496.210" y1="247" y2="247" class="range"/><line x1="496.210" x2="496.210" y1="242" y2="252" class="range"/><text x="1106" y="252" class="upper">4.25%</text><text x="991" y="252" class="rate">3.85%</text><text x="46" y="300" class="technology">Wind</text><text x="62" y="332" class="label">Requests</text><rect x="235" y="318" width="520.877" height="18" rx="3" fill="#176B63"/><text x="991" y="332" class="rate">8.47%</text><text x="62" y="363" class="label">Proposed MW</text><rect x="235" y="349" width="250.151" height="18" rx="3" fill="#4957A6"/><text x="991" y="363" class="rate">4.07%</text><text x="46" y="411" class="technology">Battery</text><text x="62" y="443" class="label">Requests</text><rect x="235" y="429" width="425.974" height="18" rx="3" fill="#176B63"/><line x1="660.974" x2="714.221" y1="438" y2="438" class="range"/><line x1="714.221" x2="714.221" y1="433" y2="443" class="range"/><text x="1106" y="443" class="upper">7.79%</text><text x="991" y="443" class="rate">6.93%</text><text x="62" y="474" class="label">Proposed MW</text><rect x="235" y="460" width="92.166" height="18" rx="3" fill="#4957A6"/><line x1="327.166" x2="338.407" y1="469" y2="469" class="range"/><line x1="338.407" x2="338.407" y1="464" y2="474" class="range"/><text x="1106" y="474" class="upper">1.68%</text><text x="991" y="474" class="rate">1.50%</text>
+  <line x1="46" x2="1106" y1="502" y2="502" class="grid"/>
+  <line x1="47" x2="70" y1="525" y2="525" class="range"/>
+  <line x1="70" x2="70" y1="520" y2="530" class="range"/>
+  <text x="80" y="530" class="note">The possible upper share includes all ambiguous outcomes that could be within five years.</text>
+  <text x="46" y="555" class="note">Proposed MW shares weight requests by recorded queue capacity. Data snapshot through December 2025.</text>
+  <text x="46" y="582" class="note">Data from Queued Up 2026, Lawrence Berkeley National Laboratory and GridTracker, CC BY 4.0.</text>
+</svg>

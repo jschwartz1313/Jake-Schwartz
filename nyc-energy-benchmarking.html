@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.">
+  <title>The parent-property check that changed 32 of 40 energy reviews | Jake Schwartz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #23364a;
+      --muted: #4d6174;
+      --link: #225c80;
+      --line: #d4e0e7;
+      --tint: #edf5f8;
+      --surface: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbfcfc;
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 19ch; }
+    h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
+    p { max-width: 72ch; }
+    section + section, figure + section { margin-top: clamp(1.65rem, 4vw, 2.45rem); }
+    section > p + p { margin-top: .8rem; }
+    h2 + p { margin-top: .6rem; }
+
+    .skip {
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      background: var(--surface);
+      padding: .4rem .75rem;
+      z-index: 1;
+    }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .container { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+    .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .masthead nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: .85rem;
+    }
+    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
+    .masthead a { padding-block: .25rem; }
+    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+    .intro {
+      padding: clamp(1.15rem, 5vw, 3rem);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--tint);
+    }
+    .scope { color: var(--link); font-size: .9rem; font-weight: 700; margin-bottom: .7rem; }
+    .lead { margin-top: .9rem; font-size: clamp(1.05rem, 2vw, 1.23rem); }
+    figure { margin-block: clamp(1.35rem, 4vw, 2.2rem) 0; }
+    .chart-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--surface);
+    }
+    .chart-scroll img { display: block; width: 100%; min-width: 47rem; height: auto; }
+    figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+    .chart-hint { display: none; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 51rem) { .chart-hint { display: block; } }
+
+    .scores {
+      width: 100%;
+      max-width: 45rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: left;
+      margin: .65rem 0 1rem;
+    }
+    .scores caption { text-align: left; color: var(--muted); margin-bottom: .35rem; }
+    .scores thead { background: var(--tint); }
+    .scores th, .scores td { border-bottom: 1px solid var(--line); padding: .55rem .45rem; vertical-align: top; }
+    .scores th:first-child { width: 44%; }
+    .scores td { font-variant-numeric: tabular-nums; }
+    .method { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.65rem, 4vw, 2.45rem); }
+    .method > section { min-width: 0; margin-top: 0; }
+    @media (min-width: 48rem) { .method { grid-template-columns: 1fr 1fr; } }
+    .sources { margin-top: clamp(1.65rem, 4vw, 2.45rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .sources ul { padding-left: 1.25rem; margin-block: .6rem 0; }
+    .sources li + li { margin-top: .3rem; }
+    .secondary { margin-top: 1.15rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#case-study">Skip to case study</a>
+  <header class="masthead">
+    <nav class="container" aria-label="Portfolio navigation">
+      <a class="brand" href="index.html">Jake Schwartz</a>
+      <a href="index.html#work">Back to Selected Projects</a>
+    </nav>
+  </header>
+  <main class="container" id="case-study" tabindex="-1">
+    <article aria-labelledby="project-title">
+      <header class="intro">
+        <p class="scope">Portfolio case study · NYC building benchmarking · 2024</p>
+        <h1 id="project-title">The parent-property check that changed 32 of 40 energy reviews</h1>
+        <p class="lead">Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.</p>
+      </header>
+      <section aria-labelledby="review-picks">
+        <h2 id="review-picks">What changed in the shortlist</h2>
+        <table class="scores">
+          <caption>Original picks retained or replaced after the audit</caption>
+          <thead><tr><th scope="col">Peer group</th><th scope="col">Retained</th><th scope="col">Replaced</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Multifamily housing</th><td>1 of 20</td><td>19 of 20</td></tr>
+            <tr><th scope="row">Office</th><td>7 of 20</td><td>13 of 20</td></tr>
+          </tbody>
+        </table>
+        <p>All 32 replacements were child records linked to a parent property. Review a child with its parent to verify what the meters cover before treating it as a standalone peer. In total, 37 numbered slots changed because some retained picks also moved.</p>
+      </section>
+      <section>
+        <h2>Four apparent outliers had almost no reported floor area</h2>
+        <p>Three of the retained multifamily records reported 1 square foot and one office record reported 10. The next step is to verify the floor area and meter boundaries, not investigate those properties for energy waste.</p>
+      </section>
+      <div class="method">
+        <section>
+          <h2>How the comparison worked</h2>
+          <p>The 2024 Local Law 84 extract contained 39,090 rows. The baseline ranked positive weather-normalized site energy use per square foot separately for multifamily and office records. The audit checked duplicate property-years, links to parents, building counts, floor area, and incomplete meter coverage flags. It retained 16,397 of 19,661 baseline multifamily candidates and 2,012 of 2,210 office candidates.</p>
+        </section>
+        <section>
+          <h2>What this does not tell us</h2>
+          <p>These are self-reported disclosures for one year, not utility bills. High reported use does not establish waste, noncompliance, or missing bills. The 20 slots per group represent a fixed review budget, not a regulatory threshold.</p>
+        </section>
+      </div>
+      <section class="sources">
+        <h2>Data and aggregate results</h2>
+        <ul>
+          <li><a href="https://data.cityofnewyork.us/d/5zyy-y8am">NYC Open Data: energy and water benchmarking disclosures</a></li>
+          <li><a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC Local Law 84 guidance</a></li>
+          <li><a href="assets/nyc-benchmarking/shortlist-summary.csv">Download the aggregate shortlist comparison (CSV)</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+</body>
+</html>
