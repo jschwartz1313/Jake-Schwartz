@@ -172,6 +172,73 @@
             color: var(--muted-text);
         }
 
+        .peak-case {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .peak-case .sample-meta {
+            margin-bottom: 0;
+        }
+
+        .peak-case h3, .peak-case p {
+            margin-bottom: 0;
+        }
+
+        .peak-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .peak-comparison > div {
+            padding: 0.85rem 1rem;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .peak-comparison dd {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .peak-case details {
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.85rem;
+        }
+
+        .peak-case summary {
+            min-height: 44px;
+            cursor: pointer;
+            font-weight: 650;
+        }
+
+        .peak-case summary:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .peak-case table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .peak-case th, .peak-case td {
+            padding: 0.55rem 0.35rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .peak-case .case-source {
+            font-size: 0.92rem;
+        }
+
         .contribution-note {
             padding-left: 1rem;
             border-left: 3px solid var(--accent-color);
@@ -328,6 +395,30 @@
 
         <section id="work-samples">
             <h2>Work Samples</h2>
+            <article class="work-sample peak-case" id="pjm-peak-shaving" aria-labelledby="pjm-case-title">
+                <div class="sample-meta">Energy markets work sample | Simulated demand response</div>
+                <h3 id="pjm-case-title">PJM Peak Shaving: Why Dispatch Timing Matters</h3>
+                <p>In this scenario, a business normally draws 500 kW and can reduce its load by 200 kW for an hour. It acts on four forecast alerts. Three turn out to be among PJM’s five summer coincident peak hours; one is a false alarm.</p>
+                <dl class="peak-comparison">
+                    <div><dt>Average across peak hours without dispatch</dt><dd>500 kW</dd></div>
+                    <div><dt>Average across peak hours with dispatch</dt><dd>380 kW</dd></div>
+                    <div><dt>Reduction in peak-hour average</dt><dd>120 kW (24%)</dd></div>
+                </dl>
+                <p class="contribution-note"><strong>What timing changes:</strong> The false alarm curtailed 200 kWh but did not lower the five-peak average. Compare dispatch alerts against actual peak hours after the season to see which curtailments counted and which peaks the forecast missed.</p>
+                <details open>
+                    <summary>See the calculation</summary>
+                    <table aria-label="Simulated load during actual peak hours and one false alarm">
+                        <thead><tr><th scope="col">Hour type</th><th scope="col">Hours</th><th scope="col">Load after dispatch</th><th scope="col">Counts in average?</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Peak hit</th><td>3</td><td>300 kW</td><td>Yes</td></tr>
+                            <tr><th scope="row">Peak missed</th><td>2</td><td>500 kW</td><td>Yes</td></tr>
+                            <tr><th scope="row">False alarm</th><td>1</td><td>300 kW</td><td>No</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Five-peak average: (3 × 300 + 2 × 500) ÷ 5 = 380 kW.</p>
+                </details>
+                <p class="case-source">Illustrative loads and alerts only; no actual customer data or billed savings. Local utility allocation rules vary. See <a href="https://www.pjm.com/-/media/DotCom/documents/manuals/m19.ashx#page=20">PJM Manual 19, §4.3</a> for the five-peak method.</p>
+            </article>
             <article class="work-sample">
                 <a href="Cohort-17-Top-25-Finalist-Book.pdf" target="_blank" rel="noopener" aria-label="Open the Cohort 17 Top Twenty Five Finalist Selection PDF">
                     <img src="assets/cohort-17-finalist-book-cover.jpg" alt="Cover of the Joules Accelerator Cohort Seventeen Top Twenty Five Finalist Selection book">
