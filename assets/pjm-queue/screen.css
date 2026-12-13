@@ -77,6 +77,12 @@ tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2) { background:#f7fafa }
 .story, .method, footer { margin-top:2.5rem }
 .story h2, .method h2, footer h2 { margin-bottom:1.15rem }
 .columns { grid-template-columns:1fr 1fr }
+.diligence { margin-top:2rem; padding:clamp(1rem,3vw,1.8rem); background:white; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:.6rem }
+.diligence dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; padding-block:1rem; border-block:1px solid var(--line) }
+.diligence dt { color:var(--muted); font-size:.88rem }
+.diligence dd { margin:0; color:var(--teal); font-weight:730; font-size:1.28rem }
+.diligence p { max-width:94ch }
+.diligence .note:last-child { margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--line) }
 .method details p:last-child { margin-bottom:1rem }
 .method details p:first-of-type { margin-top:0 }
 footer { padding:1.6rem 0 3rem }

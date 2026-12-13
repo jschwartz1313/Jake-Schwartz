@@ -26,6 +26,14 @@ Compare the last two rows at a common three-year horizon. The first two hold req
 
 At 50 MW in 2018–2020 the raw comparison is 7/161 versus 0/139. Weighting each common entry year equally gives 4.48% versus 0% by count and 2.30% versus 0% by proposed MW. At 10 MW the larger group includes two timely requests. Zeroes at other cutoffs do not imply zero future success. Among those 139 larger requests, 101 were withdrawn, 32 active and six suspended in the snapshot. Only seven timely events support the matched five-year comparison. Changes in rules, geography, development stage and reporting lags can all matter. Neither matching nor reweighting identifies a causal effect of size.
 
+## Yadkins diligence example
+
+The [separate card](../../pjm-interconnection-queue.html#yadkins) illustrates a review decision as of December 12, 2026. The [PJM table](https://www.pjm.com/planning/m/cycle-service-request-status) lists Yadkin 115 kV under AE2-156 with [EP status](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/ips/2025/20250626/20250626-item-05---construction-metrics.pdf#page=3) and an empty MW In Service field. The table is dynamic. The review date refers to the check, not an update date for that row.
+
+The [FERC notice](https://www.govinfo.gov/content/pkg/FR-2026-03-09/html/2026-04541.htm) ties the request to ER26-1598-000 and accession 20260304-5056. The [filing, pages 1–2](https://storage.googleapis.com/ferc_filings/20260304-5056.pdf#page=1) documents an executed agreement superseding the earlier procurement agreement. [Page 24](https://storage.googleapis.com/ferc_filings/20260304-5056.pdf#page=24) identifies Yadkins and the proposed 100 MW maximum output. [Section 6.9 on page 15](https://storage.googleapis.com/ferc_filings/20260304-5056.pdf#page=15) sets the deadline for demonstrating full commercial operation. The [DEQ notice](https://townhall.virginia.gov/l/ViewNotice.cfm?gnid=3075) records intent only. Operating MW remains unknown until dated evidence confirms the project's identity, operational status and capacity. Check PJM, the operator or a matching operating unit in [EIA-860M](https://www.eia.gov/electricity/data/eia860m/).
+
+**Separate denominator.** The frozen workbook already records AE2-156 on March 15, 2019. The card excludes that exact request before comparing it with the other 2018–2020 standalone batteries at or above 50 MW. That leaves 138 peers totaling 16,055.27 proposed MW, with zero confirmed or ambiguous five-year outcomes in that band. The original population analysis keeps its historical records unchanged. No 2026 evidence is used to rescore any request or add a row. The peer comparison is descriptive and gives no individual probability.
+
 ## Rebuild and verify
 
 Python 3.11+ uses only the standard library. Run from the repository root. The workbook stays outside the repository. The CLI validates the SHA-256 before parsing the workbook. A different vintage requires explicit review of fields, reporting cutoff and chart claims.
@@ -38,7 +46,7 @@ python3 -B assets/pjm-queue/analyze.py "$QUEUED_UP_XLSX" --out "$work/rebuilt"
 python3 -B -m unittest discover -s assets/pjm-queue -v
 ~~~
 
-The [checksum-matched mirror](https://raw.githubusercontent.com/Noah-Parsons/western-queue-reporting/main/data/LBNL_Ix_Queue_Data_File_thru2025.xlsx) is an alternate download for the same licensed workbook. Its SHA-256 is `794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6`. Without `--out`, the script refreshes the six generated files beside the source. Without `QUEUED_UP_XLSX`, only the full rebuild test is skipped. That test runs the real CLI and requires byte-identical output for all six files. The other tests cover leap years, inclusive anniversaries, censoring, conflicts, weights, missing denominators, overlap, size boundaries, the previous site baseline and all annual sums.
+The [checksum-matched mirror](https://raw.githubusercontent.com/Noah-Parsons/western-queue-reporting/main/data/LBNL_Ix_Queue_Data_File_thru2025.xlsx) is an alternate download for the same licensed workbook. Its SHA-256 is `794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6`. Without `--out`, the script refreshes the six generated files beside the source. Without `QUEUED_UP_XLSX`, the full rebuild and Yadkins exclusion checks are skipped. The rebuild test runs the real CLI and requires byte-identical output for all six files. The other tests cover leap years, inclusive anniversaries, censoring, conflicts, weights, missing denominators, overlap, size boundaries, the previous site baseline and all annual sums.
 
 Run the page tests with Node 22 and a temporary installation of jsdom. The static site has no runtime package dependency.
 
@@ -48,7 +56,7 @@ npm install --prefix "$deps" --ignore-scripts --no-audit --no-fund jsdom@26.1.0
 NODE_PATH="$deps/node_modules" node assets/pjm-queue/test_screen.cjs
 ~~~
 
-To check the same entry over HTTP, run `python3 -m http.server 8736 --bind 127.0.0.1` at the repository root in a separate terminal. Append `http://127.0.0.1:8736/pjm-interconnection-queue.html` to the Node command. This also checks local HTTP links. The test exercises all 16 selections, example arithmetic, exact boundaries, empty cells, invalid input and reset.
+To check the same entry over HTTP, run `python3 -m http.server 8736 --bind 127.0.0.1` at the repository root in a separate terminal. Append `http://127.0.0.1:8736/pjm-interconnection-queue.html` to the Node command. This also checks local HTTP links. The test checks that the separate card stays fixed across all 16 selections. It also exercises example arithmetic, exact boundaries, empty cells, invalid input and reset.
 
 ## Cohort rules and fields
 

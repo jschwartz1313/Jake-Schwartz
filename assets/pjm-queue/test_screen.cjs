@@ -30,6 +30,13 @@ async function check() {
     assert.deepEqual(errors, []);
     assert.equal(el("tool").hidden, false);
     assert.equal(el("fallback").hidden, true);
+    const card = el("yadkins");
+    assert.equal(document.querySelectorAll("#yadkins").length, 1);
+    assert.ok(!el("screen").contains(card));
+    assert.deepEqual([...card.querySelectorAll("dd")].map(node => node.textContent),
+                     ["100 MW", "Unknown", "March 31, 2031"]);
+    assert.match(card.textContent, /138 other requests/);
+    const originalCard = card.outerHTML;
     assert.equal(content("decision").includes("150 of 185 MW"), true);
     assert.deepEqual([...document.querySelectorAll(".sweep td")].map(e => e.textContent),
                      ["185", "175", "150", "100"]);
@@ -61,6 +68,7 @@ async function check() {
         assert.ok(content("censor").includes(censored + " requests"));
         assert.doesNotMatch(el("tool").textContent, /NaN|undefined|Infinity/);
         assert.equal(document.querySelectorAll(".metric").length, 6);
+        assert.equal(card.outerHTML, originalCard, "Model controls should not change the case study");
         if (period === "2000-2020/5") {
           assert.match(content("bars"), /6\.93%–7\.79%/);
           assert.match(content("bars"), /1\.50%–1\.68%/);

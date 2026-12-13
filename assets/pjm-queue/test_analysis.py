@@ -152,6 +152,23 @@ class Published(unittest.TestCase):
             for raw in ("q_id", "q_date", "on_date", "source_row"):
                 self.assertNotIn(raw, content)
 
+    @unittest.skipUnless(WORKBOOK, "Set QUEUED_UP_XLSX to verify the separate diligence example")
+    def test_yadkins_is_held_out_of_its_own_comparison(self):
+        records, epoch = a.read_workbook(Path(WORKBOOK))
+        case = [r for r in records if a.text(r["entity"]).casefold() == "pjm"
+                and a.text(r["q_id"]).upper() == "AE2-156"]
+        self.assertEqual(len(case), 1)
+        self.assertEqual(a.read_date(case[0]["q_date"], epoch), date(2019, 3, 15))
+        self.assertEqual(a.positive_mw(case[0]["mw_1"]), 100)
+        others, _ = a.select([r for r in records if r is not case[0]], epoch)
+        scored, _, _ = a.score(others, epoch, 5)
+        (_, peers, total), _ = a.compare(scored, 2018, 2020, 5, 50)
+        self.assertEqual((peers["requests"], peers["proposed_mw"]), (138, 16055.27))
+        self.assertEqual((peers["timely"], peers["ambiguous"]), (0, 0))
+        self.assertEqual((total["requests"], total["timely"]), (299, 7))
+        for file in ("annual.csv", "sensitivity.csv", "coverage.csv", "screen-data.js", "audit.json"):
+            self.assertNotIn("AE2-156", (HERE / file).read_text())
+
     @unittest.skipUnless(WORKBOOK, "Set QUEUED_UP_XLSX to test the real workbook CLI")
     def test_rebuild_cli_byte_for_byte(self):
         with TemporaryDirectory() as tmp:
