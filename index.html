@@ -280,11 +280,6 @@
             color: var(--primary-color);
         }
 
-        .work-highlights {
-            display: grid;
-            gap: 1.5rem;
-        }
-
         .work-highlight {
             padding: 1.5rem;
             background: var(--white);
@@ -665,11 +660,11 @@
         .featured-work img { max-height: 15rem; width: auto; max-width: 100%; margin: auto; object-fit: contain; }
         .work-meta, .text-link { color: #225c80; }
         .text-link:hover { text-decoration: underline; }
-        .work-highlights { gap: .85rem; }
-        .energy-case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+        .energy-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-bottom: 1.25rem; }
         .energy-case-grid a { color: inherit; text-underline-offset: .16em; }
         @media (max-width: 850px) { .energy-case-grid { grid-template-columns: 1fr; } }
         .work-highlight { border-top: 1px solid var(--border-color); border-left: 3px solid #79a5bd; padding: 1.1rem; }
+        .selected-work-grid > .work-highlight { align-content: center; }
         @media (max-width: 800px) {
             .selected-work-grid { grid-template-columns: 1fr; }
             .hero { padding: 2.3rem 1.5rem; }
@@ -714,7 +709,7 @@
     <!-- Selected Projects Section -->
     <section id="work" class="selected-work" aria-labelledby="work-title">
         <h2 id="work-title">Selected Projects</h2>
-        <div class="work-highlights energy-case-grid">
+        <div class="energy-case-grid">
             <article class="work-highlight">
                 <div class="work-meta">Energy markets · Historical replay</div>
                 <h3><a href="pjm-peak-alerts.html">The September peak both alert rules missed</a></h3>
@@ -743,20 +738,12 @@
                     <img src="assets/cohort-17-finalist-book-cover.jpg" alt="Cover of the Joules Accelerator Cohort 17 finalist book" width="485" height="800">
                 </a>
             </article>
-            <div class="work-highlights">
-                <article class="work-highlight">
-                    <div class="work-meta">Professional work · Paces</div>
-                    <h3>Data quality for energy project screening</h3>
-                    <p>I used Excel and Google Sheets to review regulatory and geospatial datasets, and wrote Apps Script checks to flag inconsistent field names.</p>
-                    <a class="text-link" href="#paces">Read about my role</a>
-                </article>
-                <article class="work-highlight">
-                    <div class="work-meta">Learning note · Simulated example</div>
-                    <h3>Why dispatch timing matters in PJM</h3>
-                    <p>A short worked example shows why a false alert can use up a curtailment without reducing the five-peak average.</p>
-                    <a class="text-link" href="portfolio.html#pjm-peak-shaving">See the calculation</a>
-                </article>
-            </div>
+            <article class="work-highlight">
+                <div class="work-meta">Professional work · Paces</div>
+                <h3>Data quality for energy project screening</h3>
+                <p>I used Excel and Google Sheets to review regulatory and geospatial datasets, and wrote Apps Script checks to flag inconsistent field names.</p>
+                <a class="text-link" href="#paces">Read about my role</a>
+            </article>
         </div>
         <a class="text-link" href="portfolio.html">Browse the portfolio</a>
     </section>
