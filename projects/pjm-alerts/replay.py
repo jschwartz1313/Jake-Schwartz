@@ -227,6 +227,20 @@ def calendar_table(calendar):
     return "".join(rows)
 
 
+def exclusion_table():
+    def dates(screen, year):
+        return ", ".join(
+            f"{'July' if day.month == 7 else 'Sept'} {day.day}"
+            for day in sorted(screen) if day.year == year
+        ) or "None"
+
+    extra = SCREENS["observed"] - ACTUAL
+    return "".join(
+        f'<tr><th scope="row">{year}</th><td>{dates(ACTUAL, year)}</td>'
+        f'<td>{dates(extra, year)}</td></tr>' for year in YEARS
+    )
+
+
 def render(scores, calendar):
     table = []
     for y in (2024, 2025, 2026):
@@ -236,11 +250,19 @@ def render(scores, calendar):
             if r["year"] == y and r["budget"] == 8
         )
         table.append(f"<tr><th>{y}</th>{cells}</tr>")
-    data = list(economics(scores, 0, 0))
+    # Feed the same screened and refitted rows to the interactive and static views.
+    data = {
+        name: [
+            {key: row[key] for key in ("rule", "budget", "hits", "false_calls", "unused")}
+            for row in economics([x for x in calendar if x["screen"] == name], 0, 0)
+        ]
+        for name in SCREENS
+    }
     return (
         (ROOT / "case.template")
         .read_text()
         .replace("CALENDAR_ROWS", calendar_table(calendar))
+        .replace("EXCLUSION_ROWS", exclusion_table())
         .replace("SEASON_ROWS", "".join(table))
         .replace("SUMMARY_DATA", json.dumps(data))
     )
@@ -250,6 +272,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--false-cost", type=Decimal, default=Decimal("0.25"))
     parser.add_argument("--unused-cost", type=Decimal, default=Decimal("0"))
+    parser.add_argument("--screen", choices=SCREENS, default="weekday",
+                        help="Calendar for terminal scores. Files always include the weekday baseline.")
     parser.add_argument("--out", type=Path, default=None)
     a = parser.parse_args()
     if any(not x.is_finite() or x < 0 for x in (a.false_cost, a.unused_cost)):
@@ -275,8 +299,9 @@ def main():
     ]
     write(a.out, "costs.csv", grid)
     (folder / "index.html").write_text(render(scores, calendar))
-    print("Three summers | budget per summer | * best within cap among three rules")
-    for r in economics(scores, a.false_cost, a.unused_cost):
+    selected = [row for row in calendar if row["screen"] == a.screen]
+    print(f"Three summers | {a.screen} | budget per summer | * best within cap among three rules")
+    for r in economics(selected, a.false_cost, a.unused_cost):
         print(
             "{budget:2} {rule:7} {hits:2}/15 hits  {false_calls:2} false  {unused:2} unused  net {net}".format(
                 **r

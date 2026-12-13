@@ -176,3 +176,23 @@ class Policy(unittest.TestCase):
                 ).returncode,
                 0,
             )
+
+    def test_screen_cli(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cmd = [sys.executable, str(r.ROOT / "replay.py"), "--out", folder,
+                   "--screen", "actual", "--unused-cost", "0.50"]
+            report = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
+            self.assertIn("| actual |", report)
+            self.assertEqual(
+                [line.split()[1] for line in report.splitlines()
+                 if line.startswith("12 ") and line.endswith("*")], ["fixed"])
+            for name in ["index.html", "results/calendar.csv", "results/seasons.csv",
+                         "results/costs.csv", "results/decisions.csv"]:
+                self.assertEqual((Path(folder) / name).read_bytes(), (r.ROOT / name).read_bytes())
+
+    def test_paced_budget_tradeoff(self):
+        for name, excluded in r.SCREENS.items():
+            rows, _ = r.run(self.data, excluded)
+            totals = {x["budget"]: x for x in r.economics(rows, 0, 0) if x["rule"] == "paced"}
+            gain = tuple(totals[8][k] - totals[4][k] for k in ("hits", "false_calls"))
+            self.assertEqual(gain, (4, 8) if name == "actual" else (3, 9))
