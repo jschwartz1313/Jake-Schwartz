@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 804" width="1152" height="804" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+  <title id="title">Standalone PJM battery requests entering in 2018–2020. Commercial operation confirmed within five years, by count and proposed MW.</title>
+  <desc id="desc">Requests totaled 7 / 300, or 2.33%. Proposed MW totaled 48.78 / 19,217.79, or 0.25%. Below 10 MW, 5 / 31 requests and 8.98 / 134.18 proposed MW reached operation within five years. At or above 10 MW, 2 / 269 requests and 39.80 / 19,083.61 proposed MW reached operation within five years. Below 25 MW, 7 / 124 requests and 48.78 / 1,809.91 proposed MW reached operation within five years. At or above 25 MW, 0 / 176 requests and 0.00 / 17,407.88 proposed MW reached operation within five years. Below 50 MW, 7 / 161 requests and 48.78 / 3,062.52 proposed MW reached operation within five years. At or above 50 MW, 0 / 139 requests and 0.00 / 16,155.27 proposed MW reached operation within five years. Below 100 MW, 7 / 231 requests and 48.78 / 7,314.13 proposed MW reached operation within five years. At or above 100 MW, 0 / 69 requests and 0.00 / 11,903.66 proposed MW reached operation within five years. These historical shares do not predict future outcomes. Installed capacity can differ from proposed MW.</desc>
+  <rect x="0" y="0" width="1152.00" height="804" fill="#ffffff" />
+  <rect x="0" y="0" width="1152.00" height="6" fill="#006c63" />
+  <text x="44" y="44" font-size="16" fill="#006c63" text-anchor="start" font-weight="700">PJM   /   STANDALONE BATTERIES</text>
+  <text x="1108" y="44" font-size="16" fill="#415d6d" text-anchor="end" font-weight="700">2018–2020 ENTRIES   ·   THROUGH DEC 2025</text>
+  <text x="44" y="102" font-size="36" fill="#122f43" text-anchor="start" font-weight="700" font-family="Georgia, serif">Which requests reached operation within five years?</text>
+  <text x="44" y="141" font-size="20" fill="#415d6d" text-anchor="start" font-weight="400">The first bar counts requests in commercial operation. The second weights each request by its proposed MW.</text>
+  <rect x="220" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="220" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">0%</text>
+  <rect x="322" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="322" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">0.5%</text>
+  <rect x="424" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="424" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">1%</text>
+  <rect x="526" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="526" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">1.5%</text>
+  <rect x="628" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="628" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">2%</text>
+  <rect x="730" y="179" width="1.00" height="115" fill="#c7d9df" />
+  <text x="730" y="319" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="400">2.5%</text>
+  <text x="44" y="214" font-size="21" fill="#225c80" text-anchor="start" font-weight="700">Requests</text>
+  <rect x="220" y="194" width="476.00" height="26" fill="#225c80" />
+  <text x="871" y="216" font-size="28" fill="#225c80" text-anchor="end" font-weight="700">2.33%</text>
+  <text x="1108" y="214" font-size="20" fill="#122f43" text-anchor="end" font-weight="400">7 / 300</text>
+  <text x="44" y="274" font-size="21" fill="#006c63" text-anchor="start" font-weight="700">Proposed MW</text>
+  <rect x="220" y="254" width="51.78" height="26" fill="#006c63" />
+  <text x="871" y="276" font-size="28" fill="#006c63" text-anchor="end" font-weight="700">0.25%</text>
+  <text x="1108" y="274" font-size="20" fill="#122f43" text-anchor="end" font-weight="400">48.78 / 19,217.79</text>
+  <rect x="44" y="348" width="1064.00" height="1" fill="#c7d9df" />
+  <text x="44" y="393" font-size="30" fill="#122f43" text-anchor="start" font-weight="700" font-family="Georgia, serif">All 7 timely requests were below 25 MW</text>
+  <text x="44" y="426" font-size="18" fill="#415d6d" text-anchor="start" font-weight="400">Each row splits the same cohort at a different cutoff. Every fraction shows timely entries divided by the group total.</text>
+  <text x="359" y="472" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="700">BELOW CUTOFF</text>
+  <text x="864" y="472" font-size="16" fill="#415d6d" text-anchor="middle" font-weight="700">AT OR ABOVE CUTOFF</text>
+  <text x="44" y="505" font-size="17" fill="#415d6d" text-anchor="start" font-weight="700">Cutoff</text>
+  <text x="158" y="505" font-size="17" fill="#225c80" text-anchor="start" font-weight="700">Requests</text>
+  <text x="379" y="505" font-size="17" fill="#006c63" text-anchor="start" font-weight="700">Proposed MW</text>
+  <text x="662" y="505" font-size="17" fill="#225c80" text-anchor="start" font-weight="700">Requests</text>
+  <text x="883" y="505" font-size="17" fill="#006c63" text-anchor="start" font-weight="700">Proposed MW</text>
+  <rect x="32" y="518" width="1088.00" height="1" fill="#c7d9df" />
+  <text x="44" y="545" font-size="18" fill="#122f43" text-anchor="start" font-weight="700">10 MW</text>
+  <text x="158" y="545" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">5 / 31</text>
+  <text x="339" y="545" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">16.13%</text>
+  <text x="379" y="545" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">8.98 / 134.18</text>
+  <text x="604" y="545" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">6.69%</text>
+  <text x="662" y="545" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">2 / 269</text>
+  <text x="843" y="545" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">0.74%</text>
+  <text x="883" y="545" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">39.80 / 19,083.61</text>
+  <text x="1108" y="545" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">0.21%</text>
+  <rect x="32" y="559" width="1088.00" height="1" fill="#c7d9df" />
+  <text x="44" y="586" font-size="18" fill="#122f43" text-anchor="start" font-weight="700">25 MW</text>
+  <text x="158" y="586" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">7 / 124</text>
+  <text x="339" y="586" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">5.65%</text>
+  <text x="379" y="586" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">48.78 / 1,809.91</text>
+  <text x="604" y="586" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">2.70%</text>
+  <text x="662" y="586" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0 / 176</text>
+  <text x="843" y="586" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">0.00%</text>
+  <text x="883" y="586" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0.00 / 17,407.88</text>
+  <text x="1108" y="586" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">0.00%</text>
+  <rect x="32" y="600" width="1088.00" height="41" fill="#eaf2f5" />
+  <rect x="32" y="600" width="1088.00" height="1" fill="#c7d9df" />
+  <text x="44" y="627" font-size="18" fill="#122f43" text-anchor="start" font-weight="700">50 MW</text>
+  <text x="158" y="627" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">7 / 161</text>
+  <text x="339" y="627" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">4.35%</text>
+  <text x="379" y="627" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">48.78 / 3,062.52</text>
+  <text x="604" y="627" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">1.59%</text>
+  <text x="662" y="627" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0 / 139</text>
+  <text x="843" y="627" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">0.00%</text>
+  <text x="883" y="627" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0.00 / 16,155.27</text>
+  <text x="1108" y="627" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">0.00%</text>
+  <rect x="32" y="641" width="1088.00" height="1" fill="#c7d9df" />
+  <text x="44" y="668" font-size="18" fill="#122f43" text-anchor="start" font-weight="700">100 MW</text>
+  <text x="158" y="668" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">7 / 231</text>
+  <text x="339" y="668" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">3.03%</text>
+  <text x="379" y="668" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">48.78 / 7,314.13</text>
+  <text x="604" y="668" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">0.67%</text>
+  <text x="662" y="668" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0 / 69</text>
+  <text x="843" y="668" font-size="17" fill="#225c80" text-anchor="end" font-weight="700">0.00%</text>
+  <text x="883" y="668" font-size="18" fill="#122f43" text-anchor="start" font-weight="400">0.00 / 11,903.66</text>
+  <text x="1108" y="668" font-size="17" fill="#006c63" text-anchor="end" font-weight="700">0.00%</text>
+  <rect x="32" y="682" width="1088.00" height="1" fill="#c7d9df" />
+  <rect x="632" y="453" width="1.00" height="230" fill="#c7d9df" />
+  <text x="44" y="720" font-size="21" fill="#122f43" text-anchor="start" font-weight="700">Check project milestones before including large requests in a near-term capacity plan.</text>
+  <text x="44" y="750" font-size="17" fill="#415d6d" text-anchor="start" font-weight="400">These historical shares do not predict future outcomes. Installed capacity can differ from proposed MW.</text>
+  <text x="44" y="781" font-size="15" fill="#415d6d" text-anchor="start" font-weight="400">Adapted from Lawrence Berkeley National Laboratory and GridTracker, Queued Up 2026   ·   emp.lbl.gov/queues   ·   CC BY 4.0</text>
+  <metadata>Data from https://emp.lbl.gov/queues under https://creativecommons.org/licenses/by/4.0/. Requests filtered to PJM standalone batteries, grouped by size, and scored at five years.</metadata>
+</svg>
