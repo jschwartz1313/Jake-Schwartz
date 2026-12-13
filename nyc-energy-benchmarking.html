@@ -2,155 +2,164 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.">
-  <title>The parent-property check that changed 32 of 40 energy reviews | Jake Schwartz</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #23364a;
-      --muted: #4d6174;
-      --link: #225c80;
-      --line: #d4e0e7;
-      --tint: #edf5f8;
-      --surface: #fff;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #fbfcfc;
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-    a { color: var(--link); text-underline-offset: .2em; }
-    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-    h1, h2, p, figure { margin: 0; }
-    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 19ch; }
-    h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
-    p { max-width: 72ch; }
-    section + section, figure + section { margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    section > p + p { margin-top: .8rem; }
-    h2 + p { margin-top: .6rem; }
-
-    .skip {
-      position: absolute;
-      top: .75rem;
-      left: .75rem;
-      background: var(--surface);
-      padding: .4rem .75rem;
-      z-index: 1;
-    }
-    .skip:not(:focus) { clip-path: inset(50%); }
-    .container { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-    .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .masthead nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem 1.25rem;
-      justify-content: space-between;
-      align-items: center;
-      padding-block: .85rem;
-    }
-    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
-    .masthead a { padding-block: .25rem; }
-    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
-    .intro {
-      padding: clamp(1.15rem, 5vw, 3rem);
-      border: 1px solid var(--line);
-      border-radius: .6rem;
-      background: var(--tint);
-    }
-    .scope { color: var(--link); font-size: .9rem; font-weight: 700; margin-bottom: .7rem; }
-    .lead { margin-top: .9rem; font-size: clamp(1.05rem, 2vw, 1.23rem); }
-    figure { margin-block: clamp(1.35rem, 4vw, 2.2rem) 0; }
-    .chart-scroll {
-      max-width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: .5rem;
-      background: var(--surface);
-    }
-    .chart-scroll img { display: block; width: 100%; min-width: 47rem; height: auto; }
-    figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
-    .chart-hint { display: none; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 51rem) { .chart-hint { display: block; } }
-
-    .scores {
-      width: 100%;
-      max-width: 45rem;
-      table-layout: fixed;
-      border-collapse: collapse;
-      text-align: left;
-      margin: .65rem 0 1rem;
-    }
-    .scores caption { text-align: left; color: var(--muted); margin-bottom: .35rem; }
-    .scores thead { background: var(--tint); }
-    .scores th, .scores td { border-bottom: 1px solid var(--line); padding: .55rem .45rem; vertical-align: top; }
-    .scores th:first-child { width: 44%; }
-    .scores td { font-variant-numeric: tabular-nums; }
-    .method { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    .method > section { min-width: 0; margin-top: 0; }
-    @media (min-width: 48rem) { .method { grid-template-columns: 1fr 1fr; } }
-    .sources { margin-top: clamp(1.65rem, 4vw, 2.45rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
-    .sources ul { padding-left: 1.25rem; margin-block: .6rem 0; }
-    .sources li + li { margin-top: .3rem; }
-    .secondary { margin-top: 1.15rem; }
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which buildings get a closer look? | Jake Schwartz</title>
+  <meta name="description" content="A two-year NYC Local Law 84 case study. Compare reporting scope, floor area and meter checks on an energy program’s first 40 building reviews.">
+  <link rel="stylesheet" href="assets/nyc-benchmarking/triage.css">
+  <script defer src="assets/nyc-benchmarking/triage.js"></script>
 </head>
 <body>
-  <a class="skip" href="#case-study">Skip to case study</a>
-  <header class="masthead">
-    <nav class="container" aria-label="Portfolio navigation">
-      <a class="brand" href="index.html">Jake Schwartz</a>
-      <a href="index.html#work">Back to Selected Projects</a>
-    </nav>
-  </header>
-  <main class="container" id="case-study" tabindex="-1">
-    <article aria-labelledby="project-title">
-      <header class="intro">
-        <p class="scope">Portfolio case study · NYC building benchmarking · 2024</p>
-        <h1 id="project-title">The parent-property check that changed 32 of 40 energy reviews</h1>
-        <p class="lead">Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.</p>
-      </header>
-      <section aria-labelledby="review-picks">
-        <h2 id="review-picks">What changed in the shortlist</h2>
-        <table class="scores">
-          <caption>Original picks retained or replaced after the audit</caption>
-          <thead><tr><th scope="col">Peer group</th><th scope="col">Retained</th><th scope="col">Replaced</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Multifamily housing</th><td>1 of 20</td><td>19 of 20</td></tr>
-            <tr><th scope="row">Office</th><td>7 of 20</td><td>13 of 20</td></tr>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="wrap"><a class="brand" href="index.html">Jake Schwartz</a><a href="index.html#work">← Selected projects</a></header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">New York City &nbsp; / &nbsp; Local Law 84</p>
+        <h1>Which buildings get a closer look?</h1>
+        <p class="lead">An energy team can review 20 multifamily properties and 20 offices. Picking the highest reported energy use per square foot sends most of those slots to records that need verification first.</p>
+        <div class="links"><a class="button" href="#compare">Compare the checks ↓</a><a href="#queue">Open the worklist</a></div>
+      </div>
+      <figure class="matrix">
+        <figcaption>Original picks replaced after screening</figcaption>
+        <div class="matrix-head"><span>Year</span><span>Multifamily</span><span>Office</span></div>
+        <div class="matrix-row"><div>2024<strong>35<small>/40</small></strong></div>
+          <div><div class="tiles" data-kept="0" aria-hidden="true"></div>20 of 20</div>
+          <div><div class="tiles" data-kept="5" aria-hidden="true"></div>15 of 20</div>
+        </div>
+        <div class="matrix-row"><div>2025<strong>34<small>/40</small></strong></div>
+          <div><div class="tiles" data-kept="0" aria-hidden="true"></div>20 of 20</div>
+          <div><div class="tiles" data-kept="6" aria-hidden="true"></div>14 of 20</div>
+        </div>
+        <div class="legend"><span><i></i> Replaced</span><span><i class="kept"></i> Kept</span><span>1 square = 1 pick</span></div>
+        <p>Full screen at 1,000 ft². Squares show membership, regardless of rank.</p>
+      </figure>
+    </div>
+    <div class="intro">
+      <h2>Why a parent check alone falls short</h2>
+      <div>
+        <p>The original 2024 parent-property check changed <strong>32 of 40</strong> picks. After refilling those slots, four records still reported just 1 or 10 ft². A tiny denominator can push an ordinary energy total to the top of a ranking.</p>
+        <p>All 20 original multifamily picks reported 1 ft². Nineteen also had parent links. Counting each failed check separately would count those records twice.</p>
+        <p><strong>Already using a scope check?</strong> The full screen swapped out eight of the 40 picks on that refilled list in 2024 and seven in 2025. Some of the replacements themselves needed verification.</p>
+      </div>
+    </div>
+
+    <section id="compare">
+      <p class="eyebrow">01 &nbsp; / &nbsp; Shortlist sensitivity</p>
+      <h2>What changes the list?</h2>
+      <p>Each cohort starts with its highest positive weather-normalized <strong>site</strong> energy use intensities (EUI). Each screen refills the same number of slots from that cohort. A replacement means a different property enters the list.</p>
+      <div class="panel">
+        <form class="controls" id="controls" hidden>
+          <label>Calendar year<select id="year"><option>2024</option><option>2025</option></select></label>
+          <label>Slots per cohort<select id="budget"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>
+          <label>Area minimum<select id="floor"><option value="1000">1,000 ft²</option><option value="5000">5,000 ft²</option><option value="25000">25,000 ft²</option></select></label>
+          <button type="reset">Reset</button>
+        </form>
+        <p id="load-note">The table shows 2024 results for 20 slots per cohort at 1,000 ft². <a href="assets/nyc-benchmarking/scenarios.csv">Download all scenarios</a>.</p>
+        <p id="headline" aria-live="polite">In 2024, the full screen replaced 35 of 40 picks.</p>
+        <table class="bars">
+          <caption>Original picks replaced by each rule</caption>
+          <thead><tr><th scope="col">Checks applied</th><th scope="col">Multifamily</th><th scope="col">Office</th><th scope="col">Total</th></tr></thead>
+          <tbody id="results">
+            <tr><th scope="row">Highest EUI</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Scope only</th><td>19</td><td>13</td><td>32</td></tr>
+            <tr><th scope="row">Area only</th><td>20</td><td>2</td><td>22</td></tr>
+            <tr><th scope="row">Scope + area</th><td>20</td><td>14</td><td>34</td></tr>
+            <tr><th scope="row">Add coverage</th><td>20</td><td>14</td><td>34</td></tr>
+            <tr><th scope="row">Add meter checks</th><td>20</td><td>14</td><td>34</td></tr>
+            <tr><th scope="row">Full screen</th><td>20</td><td>15</td><td>35</td></tr>
           </tbody>
         </table>
-        <p>All 32 replacements were child records linked to a parent property. Review a child with its parent to verify what the meters cover before treating it as a standalone peer. In total, 37 numbered slots changed because some retained picks also moved.</p>
-      </section>
-      <section>
-        <h2>Four apparent outliers had almost no reported floor area</h2>
-        <p>Three of the retained multifamily records reported 1 square foot and one office record reported 10. The next step is to verify the floor area and meter boundaries, not investigate those properties for energy waste.</p>
-      </section>
-      <div class="method">
-        <section>
-          <h2>How the comparison worked</h2>
-          <p>The 2024 Local Law 84 extract contained 39,090 rows. The baseline ranked positive weather-normalized site energy use per square foot separately for multifamily and office records. The audit checked duplicate property-years, links to parents, building counts, floor area, and incomplete meter coverage flags. It retained 16,397 of 19,661 baseline multifamily candidates and 2,012 of 2,210 office candidates.</p>
-        </section>
-        <section>
-          <h2>What this does not tell us</h2>
-          <p>These are self-reported disclosures for one year, not utility bills. High reported use does not establish waste, noncompliance, or missing bills. The 20 slots per group represent a fixed review budget, not a regulatory threshold.</p>
-        </section>
+        <p class="small">The first two checks run independently. From “Scope + area” down, each row adds a check. Full screening adds a plausible EUI range.</p>
+        <div class="readout">
+          <div><h3>Where the checks overlap</h3><p id="overlap">Of 40 picks, 12 failed scope alone, 2 failed area alone, 20 failed both and 6 passed both.</p></div>
+          <div><h3>How far to scan</h3><p id="depth">To fill 20 slots each, the algorithm reached rank 180 in multifamily and 40 in office.</p></div>
+        </div>
+        <p id="scope-effect" class="small"></p>
+        <p id="floor-effect" class="small"></p>
       </div>
-      <section class="sources">
-        <h2>Data and aggregate results</h2>
-        <ul>
-          <li><a href="https://data.cityofnewyork.us/d/5zyy-y8am">NYC Open Data: energy and water benchmarking disclosures</a></li>
-          <li><a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC Local Law 84 guidance</a></li>
-          <li><a href="assets/nyc-benchmarking/shortlist-summary.csv">Download the aggregate shortlist comparison (CSV)</a></li>
-        </ul>
-      </section>
+      <p class="insight"><strong>Decision</strong> &nbsp; Start with a low area threshold and keep flagged records in a separate verification queue. Raising the minimum from 1,000 to 5,000 ft² changed no final top-20 picks in either year. At 25,000 ft², just two multifamily picks changed in 2024 and one in 2025.</p>
+      <details>
+        <summary>What each check does</summary>
+        <dl>
+          <dt>Scope</dt><dd>Require one building, an explicit standalone designation and no other row listing the ID as a parent. Search all uses for parent links. Grouped reports can be legitimate but need their own comparison.</dd>
+          <dt>Area</dt><dd>Require calculated building gross floor area at or above the chosen minimum. These are analyst tests for suspect denominators, independent of legal reporting thresholds.</dd>
+          <dt>Coverage</dt><dd>Require four OK flags for a full year of energy, gaps, overlaps and meter selection. Unresolved flags go to verification.</dd>
+          <dt>Meter checks</dt><dd>Require whole-property metering and an OK flag for entries longer than 65 days.</dd>
+          <dt>Full screen</dt><dd>Also hold normalized site EUI outside 5–1,000 kBtu/ft² per year. This adapts <a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC’s general EUI guidance</a> for triage. A genuine high-load facility can fall outside that range.</dd>
+        </dl>
+      </details>
+    </section>
 
-    </article>
+    <section id="queue">
+      <p class="eyebrow">02 &nbsp; / &nbsp; Analyst handoff</p>
+      <h2>Separate verification from desk review</h2>
+      <p>The worklist uses the standard 20 slots per cohort and 1,000 ft² minimum. It includes every record scanned, with the first reason determining who checks it and all flags preserved. The 2025 run scanned 290 records, held 250 and filled 40 desk reviews.</p>
+      <article class="example">
+        <div>
+          <p class="eyebrow">Worked example &nbsp; / &nbsp; 2024 multifamily · rank 1</p>
+          <h3>Both area fields agreed on 1 ft².</h3>
+          <p>The standalone record passed the meter checks. Its normalized site EUI was 11,735,310 kBtu/ft² per year. Agreement between the calculated and reported areas gave no protection against a tiny denominator.</p>
+          <div class="tags"><code>AREA_SMALL</code><code>EUI_RANGE</code></div>
+        </div>
+        <div>
+          <h3>Hold for an area check</h3>
+          <ol>
+            <li>Reconcile floor plans, units and dated use areas. Exclude parking and verify the building boundary.</li>
+            <li>Check meter assignments, multipliers and a full year of consumption for that same boundary.</li>
+            <li>Recompute and rerank. Before outreach, confirm occupancy, operating hours, unusual loads and program eligibility.</li>
+          </ol>
+        </div>
+      </article>
+      <div id="viewer" hidden>
+        <div class="controls">
+          <label>Worklist year<select id="qyear"><option>2024</option><option selected>2025</option></select></label>
+          <label>Cohort<select id="qcohort"><option>Multifamily Housing</option><option>Office</option></select></label>
+          <label>Route<select id="qroute"><option value="all">All scanned</option><option value="desk">Desk review</option><option value="hold">All holds</option><option value="scope">Scope</option><option value="area">Floor area</option><option value="coverage">Coverage</option><option value="boundary">Meter checks</option><option value="range">EUI range</option></select></label>
+          <button type="button" id="export">Save view ↓</button>
+        </div>
+        <p class="small" id="queue-status" aria-live="polite"></p>
+        <div id="preview"></div>
+        <div class="pager"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+      </div>
+      <div class="links"><a class="button" href="assets/nyc-benchmarking/review-queue.csv" download>Full worklist ↓ CSV</a><a href="assets/nyc-benchmarking/worked-example.csv" download>Worked example ↓ CSV</a></div>
+      <p class="small">Anonymous ranks apply only to this snapshot. The CSV includes space for reviewer, status and disposition. Verify any individual record in an authorized system before acting.</p>
+    </section>
+
+    <section id="method">
+      <p class="eyebrow">03 &nbsp; / &nbsp; Evidence and limits</p>
+      <h2>How much of the city data qualifies?</h2>
+      <p>The ID and parent checks covered all 39,090 disclosures in 2024 and 43,016 in 2025. Both years matched the city’s API totals and had unique property IDs. The energy screens then used the same two Portfolio Manager property types in both years.</p>
+      <table class="coverage">
+        <caption>Standard screen, 1,000 ft² minimum</caption>
+        <thead><tr><th scope="col">Year and type</th><th scope="col">All</th><th scope="col">Positive EUI</th><th scope="col">Full screen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2024 Multifamily</th><td>26,613</td><td>19,661</td><td>16,077</td></tr>
+          <tr><th scope="row">2024 Office</th><td>2,597</td><td>2,210</td><td>1,954</td></tr>
+          <tr><th scope="row">2025 Multifamily</th><td>29,152</td><td>20,102</td><td>16,249</td></tr>
+          <tr><th scope="row">2025 Office</th><td>2,700</td><td>2,168</td><td>1,874</td></tr>
+        </tbody>
+      </table>
+      <p>Missing or nonpositive multifamily readings rose from 6,952 to 9,050. The two years test whether the screening decision repeats across changing populations. They cannot establish an efficiency trend.</p>
+      <p>Weather-normalized site EUI measures energy used at the property per square foot under typical weather. Source EUI includes upstream energy and never enters the ranking. Annual alerts alone cannot establish missing bills, waste or savings.</p>
+      <div class="resources">
+        <div><h3>Reproduce the results</h3>
+          <a href="assets/nyc-benchmarking/README.md">Run guide and reason codes</a>
+          <a href="assets/nyc-benchmarking/triage.py">Python workflow</a>
+          <a href="assets/nyc-benchmarking/audit.sql">SQL checks</a>
+        </div>
+        <div><h3>Download the data</h3>
+          <a href="assets/nyc-benchmarking/scenarios.csv" download>All 336 comparisons</a>
+          <a href="assets/nyc-benchmarking/routing.csv" download>Overlap and hold counts</a>
+          <a href="assets/nyc-benchmarking/cohorts.csv" download>Peer denominators</a>
+        </div>
+        <div><h3>Public sources</h3>
+          <a href="https://data.cityofnewyork.us/d/5zyy-y8am">NYC DOB via NYC Open Data</a>
+          <a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC benchmarking guidance</a>
+          <a href="assets/nyc-benchmarking/source-manifest.json">Input fingerprints</a>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer class="wrap"><span>Jake Schwartz · Independent analysis</span><a href="index.html#work">← Selected projects</a></footer>
 </body>
 </html>

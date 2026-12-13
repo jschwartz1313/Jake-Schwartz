@@ -1,0 +1,2 @@
+year,cohort,raw_rank,normalized_site_eui,calculated_area_ft2,reported_area_ft2,passes_scope,meter_checks_pass,codes,route
+2024,Multifamily Housing,1,11735310.0,1.0,1.0,True,True,AREA_SMALL|EUI_RANGE,area
