@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many peak alerts are worth sending? | PJM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 5vw;max-width:1060px;background:#faf9f4;color:#172f3a;font:17px/1.55 system-ui}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(36px,5vw,66px);margin:18px 0}h2{font-size:30px;margin:32px 0 12px}
+header,small,footer{font:600 13px/1.5 system-ui;letter-spacing:.06em;color:#346258}p{max-width:77ch}figure{background:white;margin:24px 0;padding:clamp(12px,3vw,32px);border:1px solid #ccd7d2;border-radius:12px}
+.controls{display:flex;gap:16px;flex-wrap:wrap}label{font-size:15px;font-weight:600}input,select{font:inherit;color:inherit;padding:7px;background:white;border:1px solid #82958f;border-radius:5px;width:82px}
+output{display:block;background:#e4f3eb;padding:12px;margin:18px 0;font-weight:650}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 3px;border-bottom:1px solid #dde4df}th:first-child{text-align:left}
+.track{display:flex;height:13px;background:#edece8;margin:5px 0}.hit{background:#007369}.false{background:#d48242}.graph{width:35%}caption{text-align:left;font-weight:bold}
+figcaption{font-size:14px;margin-top:12px}.legend{display:inline-block;width:11px;height:11px;margin-right:4px}
+a{color:#00665b}footer{border-top:1px solid #c8d1c8;padding:16px 0;margin-top:30px}
+@media(max-width:620px){table{font-size:13px}.graph{width:21%}td,th{padding:8px 1px}body{font-size:16px}.controls{gap:8px}label{font-size:13px}input,select{display:block;width:75px}}
+</style>
+<main>
+<header>PJM &nbsp; / &nbsp; DEMAND RESPONSE &nbsp; / &nbsp; 2024–26 REPLAY</header>
+<h1>How many peak alerts are worth sending?</h1>
+<p>With eight calls per summer, holding a few in reserve caught <b>11 of 15 peak hours</b>. Monthly thresholds caught 10 and a fixed threshold caught 8. The one-hour edge over monthly came entirely from the summer that inspired the change.</p>
+<figure>
+<div class="controls">
+<label>Summer cap <select id="cap"><option>4</option><option selected>8</option><option>12</option></select></label>
+<label>False call cost <input type="number" id="fc" value="0.25" min="0" step="0.05"></label>
+<label>Unused slot cost <input type="number" id="uc" value="0" min="0" step="0.05"></label>
+</div>
+<p>Value one covered peak hour at 1. Enter costs in the same units. Leave unused slots at zero unless reserved capacity carries a penalty.</p>
+<output aria-live="polite" id="winner"></output>
+<table><caption>Three summers combined</caption><thead><tr><th>Rule</th><th class="graph">Allocation</th><th>Hits</th><th>False</th><th>Idle</th><th>Net</th></tr></thead><tbody id="rows"></tbody></table>
+<figcaption><span class="legend hit"></span>Covered peak &nbsp; <span class="legend false"></span>False call &nbsp; <span class="legend" style="background:#edece8"></span>Unused<br>Net = hits − false calls × cost − unused slots × cost. Each bar spans three summer budgets. Scores compare policies after the replay. They are illustrative, with no dollar savings assumed.</figcaption>
+<noscript>Enable JavaScript for the calculator. The seasonal scores below are available offline.</noscript>
+</figure>
+<h2>What changes the choice?</h2>
+<p>At a quarter of a hit per false call and no idle penalty, eight paced calls per summer score 7.75 across three years. Moving to twelve monthly calls adds one hit and nine false calls. That trade pays only below <b>1/9</b> per false call. Above <b>1/3</b>, four paced calls beat eight. These comparisons assume no cost for unused slots.</p>
+<p>At twelve, monthly and paced both cover 12 hours. Monthly leaves two slots idle and paced leaves one. Choose monthly if disruption costs more than unused capacity, and paced if the reverse holds. Fixed is simpler and tied paced at eight in 2024, but trails pacing at four and eight. At twelve it uses every slot and wins only if an idle slot costs more than two hits plus three false calls. A customer with very high disruption costs should also compare against opting out before committing.</p>
+<h2>Where the reserve helped and hurt</h2>
+<table><caption>Eight calls per summer · dates caught / hours covered, out of five</caption>
+<thead><tr><th>Summer</th><th>Fixed</th><th>Monthly</th><th>Paced</th></tr></thead>
+<tbody>SEASON_ROWS</tbody></table>
+<p><b>2024 · A real cost to waiting.</b> Pacing skipped July 16 while monthly caught it. On August 28 pacing called 2–5 p.m. ET. The peak came at 5–6 p.m. A correct date alone earns no credit here.</p>
+<p><b>2025 · The override mattered.</b> July 28 and 29 both cleared the historical 99th percentile. Pacing spent its two protected alerts on those peaks. It still missed the hour on June 24.</p>
+<p><b>2026 · The motivating case.</b> The fixed rule spent its last alert July 17. Pacing skipped July 17 and August 10, then called 3–6 p.m. on September 1 at a forecast of 153,100 MW. That covered the 5–6 p.m. peak. Excluding 2026, pacing and monthly tied at six hours out of ten.</p>
+<h2>How the call works</h2>
+<p>At noon Eastern, compare the highest remaining hourly PJM demand forecast with a threshold trained only on earlier summers. On weekdays the fixed rule calls immediately, while monthly uses a different cutoff each month. Pacing uses the fixed cutoff but protects two of eight slots through July and one through August. A forecast at or above the prior summers’ 99th percentile can spend a protected slot. Each call covers three hours.</p>
+<p>All runs cover June 1–September 30. Training starts in 2022 and expands each year. The September miss influenced the design, so 2026 is a historical replay. Three summers cannot establish future reliability. EIA typically releases the forecast by 11 a.m. on the operating day. Noon availability is assumed. Publication delays, revisions, customer response and site load were unavailable.</p>
+<footer>Source · <a href="https://www.eia.gov/electricity/930-content/about.html">U.S. EIA-930</a> (December 2026) and <a href="https://www.pjm.com/planning/resource-adequacy-planning/load-forecast-dev-process">PJM RTO five coincident peaks</a><br>
+<a href="results/seasons.csv">Season scores</a> · <a href="results/decisions.csv">Decision log</a> · <a href="results/costs.csv">Cost scenarios</a> · <a href="README.md">Reproduce</a></footer>
+</main>
+<script>
+const scores = SUMMARY_DATA;
+const el = id => document.getElementById(id);
+function draw(){
+  const b=+el('cap').value, f=el('fc').valueAsNumber, u=el('uc').valueAsNumber;
+  el('rows').innerHTML='';
+  if(![f,u].every(x=>Number.isFinite(x)&&x>=0&&x<=1e6)){
+    el('winner').textContent='Enter both costs between 0 and 1,000,000.'; return;
+  }
+  const group=scores.filter(x=>x.budget===b);
+  for(const x of group){
+    x.value=x.hits-f*x.false_calls-u*x.unused;
+    el('rows').insertAdjacentHTML('beforeend',`<tr><th>${x.rule}</th><td><div class="track"><span class="hit" style="width:${100*x.hits/(3*b)}%"></span><span class="false" style="width:${100*x.false_calls/(3*b)}%"></span></div></td><td>${x.hits}</td><td>${x.false_calls}</td><td>${x.unused}</td><td>${x.value.toFixed(2)}</td></tr>`);
+  }
+  const top=Math.max(...group.map(x=>x.value));
+  el('winner').textContent='Best at this cap · '+group.filter(x=>Math.abs(x.value-top)<1e-9).map(x=>x.rule).join(' + ')+' · '+top.toFixed(2)+(top<=0?' · Compare with opting out at zero before committing.':'');
+}
+document.querySelectorAll('input, select').forEach(x=>x.addEventListener('input',draw));
+draw();
+</script></html>
