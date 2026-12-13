@@ -1,0 +1,28 @@
+{
+  "source": "https://eta-publications.lbl.gov/sites/default/files/2026-05/lbnl_ix_queue_data_file_thru2025.xlsx",
+  "sha256": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6",
+  "snapshot": "2025-12-31",
+  "credit": "Lawrence Berkeley National Laboratory and GridTracker, Queued Up 2026",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "adaptation": "PJM battery filters, calendar horizons, size bands and aggregation",
+  "audit": {
+    "pjm_rows": 7666,
+    "standalone_batteries": 943,
+    "battery_hybrids": 525,
+    "hybrids_without_positive_battery_mw": 525,
+    "missing_entry": 28,
+    "undated_withdrawn": 28,
+    "undated_proposed_mw": 6249.0,
+    "dated_with_positive_mw": 915
+  },
+  "ambiguous_by_horizon": {
+    "5": {
+      "non_operational_status_with_actual_online_date": 3,
+      "operational_missing_actual_online_date": 1
+    },
+    "3": {
+      "non_operational_status_with_actual_online_date": 3,
+      "operational_missing_actual_online_date": 1
+    }
+  }
+}

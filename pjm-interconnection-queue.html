@@ -3,149 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About 7% of standalone PJM battery requests in the historical sample had confirmed operation within five years. Those projects represented just 1.5% of proposed battery MW.">
-  <title>Counting queue requests overstated timely battery capacity | Jake Schwartz</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #23364a;
-      --muted: #4d6174;
-      --link: #225c80;
-      --line: #d4e0e7;
-      --tint: #edf5f8;
-      --surface: #fff;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #fbfcfc;
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-    a { color: var(--link); text-underline-offset: .2em; }
-    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-    h1, h2, p, figure { margin: 0; }
-    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 19ch; }
-    h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
-    p { max-width: 72ch; }
-    section + section, figure + section { margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    section > p + p { margin-top: .8rem; }
-    h2 + p { margin-top: .6rem; }
-
-    .skip {
-      position: absolute;
-      top: .75rem;
-      left: .75rem;
-      background: var(--surface);
-      padding: .4rem .75rem;
-      z-index: 1;
-    }
-    .skip:not(:focus) { clip-path: inset(50%); }
-    .container { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-    .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .masthead nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem 1.25rem;
-      justify-content: space-between;
-      align-items: center;
-      padding-block: .85rem;
-    }
-    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
-    .masthead a { padding-block: .25rem; }
-    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
-    .intro {
-      padding: clamp(1.15rem, 5vw, 3rem);
-      border: 1px solid var(--line);
-      border-radius: .6rem;
-      background: var(--tint);
-    }
-    .scope { color: var(--link); font-size: .9rem; font-weight: 700; margin-bottom: .7rem; }
-    .lead { margin-top: .9rem; font-size: clamp(1.05rem, 2vw, 1.23rem); }
-    figure { margin-block: clamp(1.35rem, 4vw, 2.2rem) 0; }
-    .chart-scroll {
-      max-width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: .5rem;
-      background: var(--surface);
-    }
-    .chart-scroll img { display: block; width: 100%; min-width: 47rem; height: auto; }
-    figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
-    .chart-hint { display: none; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 51rem) { .chart-hint { display: block; } }
-
-    .scores {
-      width: 100%;
-      max-width: 45rem;
-      table-layout: fixed;
-      border-collapse: collapse;
-      text-align: left;
-      margin: .65rem 0 1rem;
-    }
-    .scores caption { text-align: left; color: var(--muted); margin-bottom: .35rem; }
-    .scores thead { background: var(--tint); }
-    .scores th, .scores td { border-bottom: 1px solid var(--line); padding: .55rem .45rem; vertical-align: top; }
-    .scores th:first-child { width: 44%; }
-    .scores td { font-variant-numeric: tabular-nums; }
-    .method { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    .method > section { min-width: 0; margin-top: 0; }
-    @media (min-width: 48rem) { .method { grid-template-columns: 1fr 1fr; } }
-    .sources { margin-top: clamp(1.65rem, 4vw, 2.45rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
-    .sources ul { padding-left: 1.25rem; margin-block: .6rem 0; }
-    .sources li + li { margin-top: .3rem; }
-    .secondary { margin-top: 1.15rem; }
-  </style>
+  <meta name="description" content="Compare PJM battery requests by size, entry year and proposed MW. Test which parts of a pipeline need milestone checks before relying on their timing.">
+  <title>PJM battery pipeline screen | Jake Schwartz</title>
+  <link rel="stylesheet" href="assets/pjm-queue/screen.css">
+  <script defer src="assets/pjm-queue/screen-data.js"></script>
+  <script defer src="assets/pjm-queue/screen.js"></script>
 </head>
 <body>
-  <a class="skip" href="#case-study">Skip to case study</a>
-  <header class="masthead">
-    <nav class="container" aria-label="Portfolio navigation">
+  <a class="skip" href="#screen">Skip to screen</a>
+  <header>
+    <nav class="wrap" aria-label="Portfolio">
       <a class="brand" href="index.html">Jake Schwartz</a>
       <a href="index.html#work">Back to Selected Projects</a>
     </nav>
   </header>
-  <main class="container" id="case-study" tabindex="-1">
-    <article aria-labelledby="project-title">
-      <header class="intro">
-        <p class="scope">Portfolio case study · PJM interconnection queue · 2000–2020 entrants</p>
-        <h1 id="project-title">Counting queue requests overstated timely battery capacity</h1>
-        <p class="lead">About 7% of standalone PJM battery requests in the historical sample had confirmed operation within five years. Those projects represented just 1.5% of proposed battery MW.</p>
-      </header>
-      <figure aria-labelledby="chart-caption">
-        <p class="chart-hint">Scroll the chart sideways to read all labels.</p>
-        <div class="chart-scroll" role="region" aria-label="Five-year outcomes chart" tabindex="0">
-          <img src="assets/pjm-queue/five-year-outcomes.svg" width="1152" height="608" alt="Five-year operation shares by requests and proposed megawatts in PJM. For batteries, about 7% of requests represented about 1.5% of proposed megawatts.">
-        </div>
-        <figcaption id="chart-caption">Shares are measured against eligible entries for each technology. <a href="assets/pjm-queue/five-year-outcomes.svg">Open the full-size chart</a>.</figcaption>
-      </figure>
-      <section>
-        <h2>Larger projects accounted for most proposed MW</h2>
-        <p>None of the 141 standalone battery requests proposing 50 MW or more were confirmed in operation within five years, compared with 32 of 321 smaller requests. The larger group accounted for 78.3% of proposed battery MW. Applying the request-count rate to all proposed MW would have overstated the capacity associated with timely operation in this sample.</p>
-        <p>In the 2018–2020 subset alone, the comparison was 0 of 139 larger requests versus 7 of 161 smaller requests. That is a historical contrast, not evidence that size alone caused the difference.</p>
-      </section>
-      <div class="method">
-        <section>
-          <h2>Which projects could be scored?</h2>
-          <p>The December 2025 snapshot allows five years of follow-up for requests entering in 2000–2020. The analysis covers 3,741 standalone solar, wind, and battery requests; 1,561 more recent requests were left out because they had not yet had five full years.</p>
-        </section>
-        <section>
-          <h2>How uncertain outcomes were handled</h2>
-          <p>Counting the four ambiguous battery outcomes as timely raises the request share from 6.93% to 7.79% and the proposed MW share from 1.50% to 1.68%. All four were below 50 MW. These figures weight requests by proposed size, not actual installed capacity, and do not forecast outcomes under current queue rules.</p>
-        </section>
-      </div>
-      <section class="sources">
-        <h2>Data and aggregate results</h2>
-        <ul>
-          <li>Lawrence Berkeley National Laboratory and GridTracker, <a href="https://emp.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up: 2026 Edition</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered to PJM and aggregated by technology and size.</li>
-          <li><a href="assets/pjm-queue/battery-size-comparison.csv">Download the aggregate battery-size comparison (CSV)</a></li>
-        </ul>
-      </section>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">PJM interconnection queue &nbsp; / &nbsp; Standalone batteries</p>
+      <h1>Which battery proposals need a closer look?</h1>
+      <p class="lead">Of 300 requests filed in 2018–2020, seven reached commercial operation within five years. They represented <strong>2.33% of requests</strong> and just <strong>0.25% of proposed MW</strong>. All seven were smaller than 25 MW.</p>
+    </div>
 
-    </article>
+    <section id="screen" aria-labelledby="screen-title">
+      <div class="section-head">
+        <h2 id="screen-title">Screen a pipeline</h2>
+        <a href="assets/pjm-queue/decision.svg">Open decision chart (SVG)</a>
+      </div>
+      <div id="fallback">
+        <p>The 139 requests of at least 50 MW accounted for 16,155.27 of the 19,217.79 proposed MW. None had confirmed operation by year five. Verify their milestones before relying on that capacity.</p>
+        <img src="assets/pjm-queue/decision.svg" alt="Seven of 161 requests below 50 MW and zero of 139 at or above 50 MW reached operation within five years in 2018–2020. At a 10 MW cutoff, two larger requests met the deadline.">
+        <p>Enable JavaScript for the interactive comparison. All results are available in the downloads below.</p>
+      </div>
+
+      <div id="tool" hidden>
+        <div class="controls">
+          <label for="period">Queue entry &amp; follow-up
+            <select id="period">
+              <option value="2018-2020/5">2018–2020 · 5 years</option>
+              <option value="2018-2020/3">2018–2020 · 3 years</option>
+              <option value="2021-2022/3">2021–2022 · 3 years</option>
+              <option value="2000-2020/5">2000–2020 · 5 years</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Split proposals at</legend>
+            <div class="options">
+              <label><input type="radio" name="cutoff" value="10"><span>10 MW</span></label>
+              <label><input type="radio" name="cutoff" value="25"><span>25 MW</span></label>
+              <label><input type="radio" name="cutoff" value="50" checked><span>50 MW</span></label>
+              <label><input type="radio" name="cutoff" value="100"><span>100 MW</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="results">
+          <figure aria-labelledby="chart-title">
+            <figcaption id="chart-title"></figcaption>
+            <div class="legend"><span>Requests</span><span>Proposed MW</span><span id="bound-key">Possible upper bound</span></div>
+            <div id="bars"></div>
+            <p id="chart-note" class="note"></p>
+          </figure>
+          <aside aria-labelledby="scenario-title">
+            <h3 id="scenario-title">Set review priorities</h3>
+            <label for="pipeline">Proposed MW per request</label>
+            <input type="text" id="pipeline" autocomplete="off" spellcheck="false" value="10, 25, 50, 100" maxlength="2000" aria-describedby="input-note">
+            <p class="note" id="input-note">Edit the example with comma-separated sizes. Values stay in this tab.</p>
+            <div id="decision" role="status" aria-atomic="true"></div>
+            <button type="button" id="reset">Reset example</button>
+          </aside>
+        </div>
+        <div class="method-line">
+          <h3>Does the comparison hold across entry years?</h3>
+          <p id="equal"></p>
+          <p id="censor" class="note"></p>
+          <details>
+            <summary>Inspect the annual counts and proposed MW</summary>
+            <div class="table-wrap" role="region" aria-label="Annual results, scroll horizontally if needed" tabindex="0">
+              <table>
+                <caption>Confirmed by the deadline / eligible. The last column lists ambiguous cases already included in the denominators.</caption>
+                <thead><tr><th scope="col">Entry</th><th scope="col">Size</th><th scope="col">Requests</th><th scope="col">Proposed MW</th><th scope="col">Ambiguous (count · MW)</th></tr></thead>
+                <tbody id="annual"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="decision-title">
+      <h2 id="decision-title">What changes in a capacity plan?</h2>
+      <div class="columns">
+        <div>
+          <h3>Check the largest exposures first</h3>
+          <p>Applying the 2018–2020 request rate to all 19,217.79 proposed MW would suggest about 448 MW. Requests that met the deadline accounted for only <strong>48.78 proposed MW</strong>. Before including a large request in a base case, check its signed interconnection agreement, upgrade schedule and construction progress. Keep unsupported MW in a separate scenario.</p>
+        </div>
+        <div>
+          <h3>Test the cutoff and the clock</h3>
+          <p>In those same cohorts, no requests in the larger group reached operation within five years at the 25, 50 or 100 MW splits. At a 10 MW split, two of 269 did. At three years, 4 of 300 requests from 2018–2020 and 0 of 325 from 2021–2022 qualified. The newer group still lacks five full years. These comparisons cannot establish a size rule or predict a new project's odds.</p>
+        </div>
+      </div>
+    </section>
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How to read the evidence</h2>
+      <details open>
+        <summary>Why match the years?</summary>
+        <p>The original 2000–2020 comparison found 32 of 321 requests below 50 MW and 0 of 141 larger requests within five years. But 139 of the 141 larger requests entered in 2018–2020. For those years the smaller group falls from 9.97% to 4.35% confirmed. Of the 139 larger requests, 101 were withdrawn, 32 active and 6 suspended in the snapshot. A missed deadline leaves open the possibility of later operation.</p>
+      </details>
+      <details>
+        <summary>When does the screen prioritize a group?</summary>
+        <p>A group goes first only if its highest possible MW share falls below the other group's confirmed share in both comparisons. One pools all selected requests. The other weights each entry year with both sizes equally. At a 25 MW split over 2000–2020, the larger group's equal-year range of 7.69%–16.67% overlaps the smaller group's 14.95%. The screen then recommends checking both groups.</p>
+      </details>
+      <details>
+        <summary>Which dates and denominators count?</summary>
+        <p>Each standalone PJM battery generation request counts once. We require operational status and an actual online date from queue entry through its third or fifth anniversary, inclusive. Both shares include all eligible requests in the selected group. The second weights each request by reported proposed MW, which can change during review. Installed capacity is unmeasured.</p>
+        <p>In the full five-year sample, one operational request lacks an actual date and three non-operational records have one. Treating all four as timely moves the count share from 6.93% to 7.79% and the MW share from 1.50% to 1.68%. These are bounds on record ambiguity, not confidence intervals. They cannot correct for reporting delays or changes in queue rules.</p>
+      </details>
+      <details>
+        <summary>Which requests stay outside the screen?</summary>
+        <p>Of 943 standalone batteries, 28 withdrawn requests lacked entry dates. With a December 31, 2025 cutoff, the remaining 915 split into 462 with five full years and 453 with shorter follow-up. Even quick completions in a censored cohort stay out. All 525 battery hybrids lacked positive reported battery-component MW. A combined project date cannot establish when its battery began operating.</p>
+      </details>
+    </section>
+    <footer>
+      <h2>Data and reproducibility</h2>
+      <div class="downloads">
+        <a href="assets/pjm-queue/sensitivity.csv" download>Size comparisons (CSV)</a>
+        <a href="assets/pjm-queue/annual.csv" download>Annual results (CSV)</a>
+        <a href="assets/pjm-queue/coverage.csv" download>Coverage (CSV)</a>
+        <a href="assets/pjm-queue/audit.json">Data audit</a>
+        <a href="assets/pjm-queue/README.md">Methods and tests</a>
+        <a href="assets/pjm-queue/analyze.py" download>Analysis code</a>
+        <a href="assets/pjm-queue/decision_chart.py" download>Chart code</a>
+        <a href="assets/pjm-queue/test_analysis.py" download>Analysis tests</a>
+        <a href="assets/pjm-queue/test_screen.cjs" download>Screen tests</a>
+        <a href="assets/pjm-queue/five-year-outcomes.svg">Solar, wind and battery baseline</a>
+      </div>
+      <p>Adapted from Lawrence Berkeley National Laboratory and GridTracker, <a href="https://emp.lbl.gov/publications/queued-2026-edition-characteristics">Queued Up 2026</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered to PJM and aggregated by technology, entry year, follow-up and proposed size.</p>
+    </footer>
   </main>
 </body>
 </html>
