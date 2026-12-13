@@ -18,7 +18,21 @@ python3 -B -m unittest -v
 
 Python 3.10+ rebuilds the page, graphic, [27 seasonal scores](results/seasons.csv), [3,294 daily decisions](results/decisions.csv) and [180 cost comparisons](results/costs.csv). Custom costs change terminal scores only. Adjust the page inputs separately. The page narrative describes the frozen data release. Review it before changing inputs.
 
-## Customer choice
+## Calendar sensitivity
+
+[PJM Manual 19 §4.3](https://www.pjm.com/-/media/DotCom/documents/manuals/m19#page=20) selects non-holiday weekday peaks. The [2026 business calendar](https://www.pjm.com/-/media/DotCom/markets-ops/settlements/2026-business-calendar.pdf#page=1) distinguishes July 3 office observance from July 4 NERC off-peak treatment. Neither diagnostic claims to reconstruct PJM’s eligibility calendar.
+
+The calculator and original CSVs retain the weekday customer policy. The [81 seasonal rows](results/calendar.csv) and case study compare it with two screens. Actual excludes July 4 in 2022–25 and Labor Day on September 5, 4, 2, 1 and 7 respectively in 2022–26. July 4, 2026 was already a Saturday. Observed also excludes July 3, 2026. Each screen removes dates before fitting percentiles, training simulations and the override threshold, then blocks those calls during replay. All 122 evaluation dates and five official labels remain per season. September 1, 2026 stays eligible. All results are retrospective.
+
+| Policy | Four calls | Eight calls | Twelve calls |
+|---|---|---|---|
+| Weekday | 7 / 4 / 8 | 8 / 10 / 11 | 10 / 12 / 12 |
+| Actual | 7 / 4 / 7 | 8 / 9 / 11 | 12 / 12 / 12 |
+| Observed | 7 / 4 / 8 | 8 / 9 / 11 | 12 / 12 / 12 |
+
+Cells show fixed / monthly / paced hours caught out of 15. Pacing at eight still catches September 1 on both screens. At four it ties fixed under actual. At twelve both screens give fixed 24 false and 0 unused, monthly 22 and 2, paced 23 and 1. Fixed wins when idle costs more than false, monthly wins when false costs more, and all tie at equal costs.
+
+## Customer choice under the original weekday policy
 
 One correct three-hour call earns one unit. Subtract the cost of each false window and the penalty for each unused slot. A penalty only makes sense for a real underuse obligation. A sunk enrollment fee is different. The cost grid scores existing policies without refitting. It omits load reduction, tariffs, execution costs on hits and site-specific response. These are scenario units, not dollars.
 
@@ -44,7 +58,7 @@ Paced inherits fixed thresholds unchanged. Through July protect 1, 2 or 3 slots 
 
 ## Verification
 
-The six Python tests check the reserve and override, budget conservation, weekend exclusion, clipped windows and wrong-hour scoring, future-data perturbation, cost ties, historical regression and a subprocess rebuild against the checked-in files. All 244 original 2026 eight-cap baseline rows matched on dates, rule, forecast MW and HE, threshold, call start and spending.
+The seven Python tests check calendar exclusions and cost rankings, the reserve and override, budget conservation, weekend exclusion, clipped windows and wrong-hour scoring, future-data perturbation, cost ties, historical regression and a subprocess rebuild against the checked-in files. All 244 original 2026 eight-cap baseline rows matched on dates, rule, forecast MW and HE, threshold, call start and spending.
 
 Optional calculator test with Node 22 and jsdom 26 in an isolated directory, from here
 

@@ -89,6 +89,72 @@ class Policy(unittest.TestCase):
                 winners,
             )
 
+    def test_calendar_sensitivity(self):
+        actual = {
+            x.day
+            for days in self.data.values()
+            for x in days
+            if (x.day.month == 7 and x.day.day == 4 and x.day.weekday() < 5)
+            or (x.day.month == 9 and x.day.day <= 7 and x.day.weekday() == 0)
+        }
+        self.assertEqual(r.SCREENS["actual"], actual)
+        self.assertEqual(r.SCREENS["observed"], actual | {date(2026, 7, 3)})
+        self.assertFalse(r.SCREENS["weekday"])
+        for name, excluded in r.SCREENS.items():
+            scores, log = r.run(self.data, excluded)
+            self.assertEqual(len(log), 3294)
+            for row in log:
+                self.assertEqual(
+                    row["action"] == "screened",
+                    date.fromisoformat(row["date_et"]) in excluded,
+                )
+                if row["action"] == "screened":
+                    self.assertEqual(row["spent"], 0)
+            self.assertEqual(
+                [
+                    x["hit"]
+                    for x in log
+                    if x["date_et"] == "2026-09-01"
+                    and x["rule"] == "paced"
+                    and x["budget"] == 8
+                ],
+                [1],
+            )
+            base = name == "weekday"
+            totals = list(r.economics(scores, 0, 0))
+            self.assertEqual(
+                [x["hits"] for x in totals],
+                [
+                    7,
+                    4,
+                    7 if name == "actual" else 8,
+                    8,
+                    10 if base else 9,
+                    11,
+                    10 if base else 12,
+                    12,
+                    12,
+                ],
+            )
+            self.assertEqual(
+                [(x["false_calls"], x["unused"]) for x in totals[-3:]],
+                [(26 if base else 24, 0), (22, 2), (23, 1)],
+            )
+            if not base:
+                for idle, winners in [
+                    (0, ["monthly"]),
+                    (0.25, list(r.RULES)),
+                    (0.5, ["fixed"]),
+                ]:
+                    self.assertEqual(
+                        [
+                            x["rule"]
+                            for x in r.economics(scores, 0.25, idle)
+                            if x["budget"] == 12 and x["best_at_budget"]
+                        ],
+                        winners,
+                    )
+
     def test_reader_entry(self):
         with tempfile.TemporaryDirectory() as folder:
             cmd = [sys.executable, str(r.ROOT / "replay.py"), "--out", folder]
@@ -96,6 +162,7 @@ class Policy(unittest.TestCase):
             for name in [
                 "index.html",
                 "results/seasons.csv",
+                "results/calendar.csv",
                 "results/allocation.svg",
                 "results/decisions.csv",
                 "results/costs.csv",

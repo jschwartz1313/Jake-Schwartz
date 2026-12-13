@@ -15,6 +15,28 @@ YEARS = range(2022, 2027)
 BUDGETS = (4, 8, 12)
 
 
+# Diagnostic customer policies only. Published 5CP outcomes never change.
+ACTUAL = frozenset(
+    date.fromisoformat(x)
+    for x in (
+        "2022-07-04",
+        "2022-09-05",
+        "2023-07-04",
+        "2023-09-04",
+        "2024-07-04",
+        "2024-09-02",
+        "2025-07-04",
+        "2025-09-01",
+        "2026-09-07",
+    )
+)
+SCREENS = {
+    "weekday": frozenset(),
+    "actual": ACTUAL,
+    "observed": ACTUAL | {date(2026, 7, 3)},
+}
+
+
 class Day(NamedTuple):
     day: date
     mw: int
@@ -62,7 +84,7 @@ def decide(day, mw, threshold, remaining, reserve, extreme):
     return "call"
 
 
-def replay(days, budget, thresholds, extreme, paced=False):
+def replay(days, budget, thresholds, extreme, paced=False, excluded=frozenset()):
     left = budget
     for d, mw, he, official in days:
         reserve = 0
@@ -71,7 +93,11 @@ def replay(days, budget, thresholds, extreme, paced=False):
                 budget // 4 if d.month < 8 else (budget + 7) // 8 if d.month == 8 else 0
             )
         threshold = thresholds[d.month]
-        action = decide(d, mw, threshold, left, reserve, extreme)
+        action = (
+            "screened"
+            if d in excluded
+            else decide(d, mw, threshold, left, reserve, extreme)
+        )
         call = int(action in ("call", "override"))
         left -= call
         first = min(22, max(13, he - 1))
@@ -125,10 +151,12 @@ def fit(training, budget, monthly):
     return key[-1], thresholds
 
 
-def run(seasons):
+def run(seasons, excluded=frozenset()):
     totals, log = [], []
     for y in (2024, 2025, 2026):
-        training = [seasons[t] for t in YEARS if t < y]
+        training = [
+            [x for x in seasons[t] if x.day not in excluded] for t in YEARS if t < y
+        ]
         extreme = quantile(
             sorted(x.mw for days in training for x in days if x.day.weekday() < 5), 99
         )
@@ -137,7 +165,11 @@ def run(seasons):
             monthly = fit(training, b, True)
             for rule in RULES:
                 p, thresholds = monthly if rule == "monthly" else fixed
-                rows = list(replay(seasons[y], b, thresholds, extreme, rule == "paced"))
+                rows = list(
+                    replay(
+                        seasons[y], b, thresholds, extreme, rule == "paced", excluded
+                    )
+                )
                 meta = dict(year=y, budget=b, rule=rule, percentile=p)
                 totals.append(dict(**meta, **score(rows, b)))
                 log.extend(dict(**meta, **r) for r in rows)
@@ -180,7 +212,22 @@ def write(folder, name, rows):
         writer.writerows(rows)
 
 
-def render(scores):
+def calendar_table(calendar):
+    rows = []
+    for screen in SCREENS:
+        group = [x for x in calendar if x["screen"] == screen]
+        totals = list(economics(group, 0, 0))
+        for b in BUDGETS:
+            cells = "".join(
+                f"<td>{x['hits']} / {x['false_calls']} / {x['unused']}</td>"
+                for x in totals
+                if x["budget"] == b
+            )
+            rows.append(f"<tr><th>{screen.title()} · {b}</th>{cells}</tr>")
+    return "".join(rows)
+
+
+def render(scores, calendar):
     table = []
     for y in (2024, 2025, 2026):
         cells = "".join(
@@ -193,6 +240,7 @@ def render(scores):
     return (
         (ROOT / "case.template")
         .read_text()
+        .replace("CALENDAR_ROWS", calendar_table(calendar))
         .replace("SEASON_ROWS", "".join(table))
         .replace("SUMMARY_DATA", json.dumps(data))
     )
@@ -206,12 +254,18 @@ def main():
     a = parser.parse_args()
     if any(not x.is_finite() or x < 0 for x in (a.false_cost, a.unused_cost)):
         parser.error("Use finite nonnegative costs")
-    scores, log = run(load())
+    seasons = load()
+    scores, log = run(seasons)
+    calendar = []
+    for name, excluded in SCREENS.items():
+        group = run(seasons, excluded)[0] if excluded else scores
+        calendar.extend(dict(screen=name, **row) for row in group)
     folder = a.out or ROOT
     a.out = folder / "results"
     a.out.mkdir(exist_ok=True, parents=True)
     (a.out / "allocation.svg").write_text(graphic(list(economics(scores, 0, 0))))
     write(a.out, "seasons.csv", scores)
+    write(a.out, "calendar.csv", calendar)
     write(a.out, "decisions.csv", log)
     grid = [
         r
@@ -220,7 +274,7 @@ def main():
         for r in economics(scores, Decimal(f), Decimal(u))
     ]
     write(a.out, "costs.csv", grid)
-    (folder / "index.html").write_text(render(scores))
+    (folder / "index.html").write_text(render(scores, calendar))
     print("Three summers | budget per summer | * best within cap among three rules")
     for r in economics(scores, a.false_cost, a.unused_cost):
         print(
