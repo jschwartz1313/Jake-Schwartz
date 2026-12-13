@@ -3,154 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.">
-  <title>The parent-property check that changed 32 of 40 energy reviews | Jake Schwartz</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #23364a;
-      --muted: #4d6174;
-      --link: #225c80;
-      --line: #d4e0e7;
-      --tint: #edf5f8;
-      --surface: #fff;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #fbfcfc;
-      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-    a { color: var(--link); text-underline-offset: .2em; }
-    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-    h1, h2, p, figure { margin: 0; }
-    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 19ch; }
-    h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
-    p { max-width: 72ch; }
-    section + section, figure + section { margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    section > p + p { margin-top: .8rem; }
-    h2 + p { margin-top: .6rem; }
-
-    .skip {
-      position: absolute;
-      top: .75rem;
-      left: .75rem;
-      background: var(--surface);
-      padding: .4rem .75rem;
-      z-index: 1;
-    }
-    .skip:not(:focus) { clip-path: inset(50%); }
-    .container { width: min(100%, 70rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-    .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .masthead nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem 1.25rem;
-      justify-content: space-between;
-      align-items: center;
-      padding-block: .85rem;
-    }
-    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
-    .masthead a { padding-block: .25rem; }
-    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
-    .intro {
-      padding: clamp(1.15rem, 5vw, 3rem);
-      border: 1px solid var(--line);
-      border-radius: .6rem;
-      background: var(--tint);
-    }
-    .scope { color: var(--link); font-size: .9rem; font-weight: 700; margin-bottom: .7rem; }
-    .lead { margin-top: .9rem; font-size: clamp(1.05rem, 2vw, 1.23rem); }
-    figure { margin-block: clamp(1.35rem, 4vw, 2.2rem) 0; }
-    .chart-scroll {
-      max-width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: .5rem;
-      background: var(--surface);
-    }
-    .chart-scroll img { display: block; width: 100%; min-width: 47rem; height: auto; }
-    figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
-    .chart-hint { display: none; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 51rem) { .chart-hint { display: block; } }
-
-    .scores {
-      width: 100%;
-      max-width: 45rem;
-      table-layout: fixed;
-      border-collapse: collapse;
-      text-align: left;
-      margin: .65rem 0 1rem;
-    }
-    .scores caption { text-align: left; color: var(--muted); margin-bottom: .35rem; }
-    .scores thead { background: var(--tint); }
-    .scores th, .scores td { border-bottom: 1px solid var(--line); padding: .55rem .45rem; vertical-align: top; }
-    .scores th:first-child { width: 44%; }
-    .scores td { font-variant-numeric: tabular-nums; }
-    .method { display: grid; gap: 1.25rem 2rem; margin-top: clamp(1.65rem, 4vw, 2.45rem); }
-    .method > section { min-width: 0; margin-top: 0; }
-    @media (min-width: 48rem) { .method { grid-template-columns: 1fr 1fr; } }
-    .sources { margin-top: clamp(1.65rem, 4vw, 2.45rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
-    .sources ul { padding-left: 1.25rem; margin-block: .6rem 0; }
-    .sources li + li { margin-top: .3rem; }
-    .secondary { margin-top: 1.15rem; }
-  </style>
+  <meta name="description" content="Checking reporting scope replaced 32 of 40 picks. Four records on the revised lists still reported just 1 or 10 square feet.">
+  <title>NYC buildings | Building energy | Jake Schwartz</title>
+  <link rel="stylesheet" href="assets/energy/portfolio.css">
 </head>
-<body>
-  <a class="skip" href="#case-study">Skip to case study</a>
-  <header class="masthead">
-    <nav class="container" aria-label="Portfolio navigation">
-      <a class="brand" href="index.html">Jake Schwartz</a>
-      <a href="index.html#work">Back to Selected Projects</a>
+<body class="study">
+  <a class="skip-work" href="#case-study">Skip to case study</a>
+  <header class="case-bar">
+    <nav class="boundary case-nav" aria-label="Portfolio">
+      <a class="signature" href="index.html">Jake Schwartz</a>
+      <a href="index.html#work">Selected Projects</a>
     </nav>
   </header>
-  <main class="container" id="case-study" tabindex="-1">
+  <main class="boundary" id="case-study" tabindex="-1">
     <article aria-labelledby="project-title">
-      <header class="intro">
-        <p class="scope">Portfolio case study · NYC building benchmarking · 2024</p>
-        <h1 id="project-title">The parent-property check that changed 32 of 40 energy reviews</h1>
-        <p class="lead">Ranking NYC disclosures by reported energy intensity looked like a fast way to pick 20 multifamily and 20 office records for review. Checking which records represented standalone properties replaced 32 of those 40 picks.</p>
+      <header class="intro" id="decision" tabindex="-1">
+        <p class="who">Building program analyst · New York City · Local Law 84 · 2024</p>
+        <h1 id="project-title">Which NYC buildings should a program review first?</h1>
+        <p class="lead">Checking reporting scope replaced <strong>32 of 40 picks</strong>. Four records on the revised lists still reported just 1 or 10 square feet.</p>
+        <p class="action">Route linked buildings to a meter review and verify floor area before outreach. A tiny floor area can push a record to the top of an energy-use ranking.</p>
       </header>
-      <section aria-labelledby="review-picks">
-        <h2 id="review-picks">What changed in the shortlist</h2>
-        <table class="scores">
-          <caption>Original picks retained or replaced after the audit</caption>
-          <thead><tr><th scope="col">Peer group</th><th scope="col">Retained</th><th scope="col">Replaced</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Multifamily housing</th><td>1 of 20</td><td>19 of 20</td></tr>
-            <tr><th scope="row">Office</th><td>7 of 20</td><td>13 of 20</td></tr>
-          </tbody>
-        </table>
-        <p>All 32 replacements were child records linked to a parent property. Review a child with its parent to verify what the meters cover before treating it as a standalone peer. In total, 37 numbered slots changed because some retained picks also moved.</p>
+      <nav class="case-nav local" aria-label="In this study">
+        <a href="#evidence">Evidence</a>
+        <a href="#method">Method &amp; limits</a>
+        <a href="#code">Code &amp; data</a>
+      </nav>
+      <section id="evidence" tabindex="-1" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">How many new records need review?</h2>
+        <fieldset class="compare">
+          <legend>Compare the two kinds of change</legend>
+          <input type="radio" id="first" name="comparison" checked aria-controls="panel-first">
+          <label for="first">New candidates</label>
+          <input type="radio" id="second" name="comparison" aria-controls="panel-second">
+          <label for="second">Changed ranks</label>
+          <div class="panel baseline" id="panel-first" role="region" aria-labelledby="title-first">
+            <h3 id="title-first">Original picks replaced</h3>
+            <div class="metric"><span>Multifamily</span><span class="rail" aria-hidden="true"><i style="--share:95%"></i></span><b>19 of 20</b></div>
+            <div class="metric"><span>Office</span><span class="rail" aria-hidden="true"><i style="--share:65%"></i></span><b>13 of 20</b></div>
+            <p>Eight original records stayed on the two lists. All 32 that left were child records linked to a parent property. Verify the reporting boundary before treating a child as an independent peer.</p>
+          </div>
+          <div class="panel alternative" id="panel-second" role="region" aria-labelledby="title-second">
+            <h3 id="title-second">Positions with a different record</h3>
+            <div class="metric"><span>Multifamily</span><span class="rail" aria-hidden="true"><i style="--share:95%"></i></span><b>19 of 20</b></div>
+            <div class="metric"><span>Office</span><span class="rail" aria-hidden="true"><i style="--share:90%"></i></span><b>18 of 20</b></div>
+            <p>A position-by-position comparison shows 37 changes. Five retained office records moved within the list. Counting them as new reviews would overstate the workload by five.</p>
+          </div>
+        </fieldset>
+        <p id="review-picks"><strong>Check the denominator next.</strong> Three multifamily records on the revised list reported 1 ft² and one office reported 10 ft². Two carried over and two were new. An illustrative 1,000 ft² minimum would replace all four.</p>
+        <details>
+          <summary>Trace the two review lists</summary>
+          <table>
+            <caption>2024 disclosures, 20 review slots per group</caption>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Multi&shy;family</th><th scope="col">Office</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Baseline pool</th><td>19,661</td><td>2,210</td></tr>
+              <tr><th scope="row">Eligible after checks</th><td>16,397</td><td>2,012</td></tr>
+              <tr><th scope="row">Picks retained</th><td>1</td><td>7</td></tr>
+              <tr><th scope="row">Picks replaced</th><td>19</td><td>13</td></tr>
+            </tbody>
+          </table>
+        </details>
       </section>
-      <section>
-        <h2>Four apparent outliers had almost no reported floor area</h2>
-        <p>Three of the retained multifamily records reported 1 square foot and one office record reported 10. The next step is to verify the floor area and meter boundaries, not investigate those properties for energy waste.</p>
-      </section>
-      <div class="method">
+      <div class="methods" id="method" tabindex="-1">
         <section>
-          <h2>How the comparison worked</h2>
-          <p>The 2024 Local Law 84 extract contained 39,090 rows. The baseline ranked positive weather-normalized site energy use per square foot separately for multifamily and office records. The audit checked duplicate property-years, links to parents, building counts, floor area, and incomplete meter coverage flags. It retained 16,397 of 19,661 baseline multifamily candidates and 2,012 of 2,210 office candidates.</p>
+          <h2 id="method-title">Method</h2>
+          <p>From 39,090 NYC disclosures, I ranked positive weather-normalized site energy use per square foot separately for multifamily housing and offices. I took the top 20 in each group, checked eligibility and refilled each list.</p>
+          <p>The checks covered duplicate property-years, parent links, building counts, positive floor area and meter coverage flags. The main screen allowed any positive area.</p>
         </section>
         <section>
-          <h2>What this does not tell us</h2>
-          <p>These are self-reported disclosures for one year, not utility bills. High reported use does not establish waste, noncompliance, or missing bills. The 20 slots per group represent a fixed review budget, not a regulatory threshold.</p>
+          <h2 id="limitations-title">Limits</h2>
+          <p>The 80% turnover describes two shortlists from one year of self-reported data. It does not measure error prevalence across New York City. Group reporting can be legitimate.</p>
+          <p>Confirm floor plans, meter scope and the reporting period before contacting a property. The ranking cannot establish waste, missing bills or noncompliance.</p>
         </section>
       </div>
+      <section class="materials" id="code" tabindex="-1" aria-labelledby="sources-title">
+        <h2 id="sources-title">Check the numbers for NYC buildings</h2>
+        <p>The check reconciles membership and rank changes from the two peer summaries. Rebuilding the screening decisions and floor-area flags requires the original city disclosures.</p>
+        <div class="downloads">
+          <a href="https://github.com/jschwartz1313/Jake-Schwartz/blob/1e39fcef8f631a5a75a660aad371d24a03810040/assets/energy/verify.py#L52">Read the Python check</a>
+          <a href="assets/energy/verify.py" download>Download verify.py</a>
+          <a href="assets/nyc-benchmarking/shortlist-summary.csv" download>Shortlist totals (CSV)</a>
+        </div>
+        <p>Save both downloads together. In that folder, run <code>python3 verify.py buildings</code> with Python 3.10 or newer.</p>
+      </section>
       <section class="sources">
-        <h2>Data and aggregate results</h2>
+        <h2>Sources</h2>
         <ul>
-          <li><a href="https://data.cityofnewyork.us/d/5zyy-y8am">NYC Open Data: energy and water benchmarking disclosures</a></li>
-          <li><a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC Local Law 84 guidance</a></li>
-          <li><a href="assets/nyc-benchmarking/shortlist-summary.csv">Download the aggregate shortlist comparison (CSV)</a></li>
+          <li><a href="https://data.cityofnewyork.us/d/5zyy-y8am">NYC Open Data energy and water benchmarking disclosures</a></li>
+          <li><a href="https://www.nyc.gov/site/buildings/codes/ll84-benchmarking-law.page">NYC Department of Buildings benchmarking guidance</a></li>
         </ul>
       </section>
-
     </article>
+    <nav class="return" aria-label="More projects">
+      <a href="index.html#work">All selected projects</a>
+      <a href="pjm-interconnection-queue.html">Next study · PJM batteries <span aria-hidden="true">&nbsp;→</span></a>
+    </nav>
   </main>
 </body>
 </html>
